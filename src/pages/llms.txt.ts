@@ -28,10 +28,11 @@ const render = (articles: { slug: string; title: string }[]) => `# Vidapiena
 
 > Vidapiena is Francesco's tour brand in Rio de Janeiro, Brazil. Francesco is an
 > Italian native speaker who has lived in Rio for 9 years. He leads small-group
-> walking tours of Rio's favelas and a full-day city tour — in Italian, English
-> and Portuguese. Instagram: ${SITE.instagram}
+> walking tours of Rio's favelas, a full-day city tour and a five-day immersion
+> with the Fulni-ô indigenous people in Pernambuco — in Italian, English and
+> Portuguese. Instagram: ${SITE.instagram}
 
-## The four tours
+## The five tours
 
 - **Favela Tour Rocinha** — 3 hours, max 19 people, €58 per person.
   Meeting point: São Conrado, Rio de Janeiro (exact address sent after booking). Includes mototaxi ride,
@@ -50,10 +51,22 @@ const render = (articles: { slug: string; title: string }[]) => `# Vidapiena
   pick-up in Copacabana, Ipanema, Leblon, Botafogo, Flamengo or Centro (not Barra or Recreio). Christ the Redeemer (Corcovado rack train), Santa Teresa,
   Selarón Steps, Sugarloaf cable car, private car/van with driver, buffet lunch included.
   Page: ${o}/tour/un-giorno-a-rio/
+- **Imersão Fulni-ô** — 5 days / 4 nights, max 10 people (min 2), adults only, €960 per person
+  (R$5,490) all-inclusive from Recife; flights to/from Recife not included. Not in Rio: five days as
+  guests of the Fulni-ô indigenous people in Águas Belas, Pernambuco (300 km from Recife) — the
+  people who kept their language, Yaathe, alive. Meeting point: Recife International Airport (REC),
+  Arrivals, 11:00 on day 1; back at the airport by 18:00 on day 5. Saturday departures on request,
+  date agreed with Francesco at least 30 days ahead. Includes return transfer Recife–village, 4 nights
+  in a tent in the community, all meals, all activities with the community, welcome kit and
+  Francesco as guide throughout (Italian, English). Body painting with urucum, jenipapo and charcoal,
+  a trek to the ancestors' mountains with a waterfall bath, a sacred-object workshop, the children's
+  songs, evenings in a circle; spiritual moments are optional and led by the community.
+  Page: ${o}/tour/imersao-fulni-o/
 
 ## Key facts
 
-- All tours depart daily; minimum 2 participants.
+- The four Rio tours depart daily; minimum 2 participants. Imersão Fulni-ô leaves from Recife on
+  Saturdays, on request (minimum 2, maximum 10, adults only).
 - Favela tours open with an included mototaxi ride to the top of the hill; the tour
   walks back down through the community.
 - Languages: Italian (native guide), English, Portuguese.
@@ -77,10 +90,10 @@ Full details, including the FAQ for every tour: ${o}/llms-full.txt
 
 - Home (IT): ${o}/ · EN: ${o}/en/
 - The guide: ${o}/la-guida/ · EN: ${o}/en/la-guida/
-- Book (live availability calendar, all four tours): ${o}/prenota/ · EN: ${o}/en/prenota/
+- Book (live availability calendar, the four Rio tours): ${o}/prenota/ · EN: ${o}/en/prenota/
 - Contact: ${o}/contatti/ · EN: ${o}/en/contatti/
 - Blog: ${o}/blog/ · EN: ${o}/en/blog/
-- Tour pages (EN versions under /en/tour/…): see the four tours above.
+- Tour pages (EN versions under /en/tour/…): see the five tours above.
 `;
 
 // The English twins: the titles here are the reader-facing English ones, and every

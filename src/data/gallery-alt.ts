@@ -24,4 +24,21 @@ export const GALLERY_ALT: Record<string, Record<Locale, string>> = {
     it: 'La ripida ladeira che scende tra le case del Vidigal',
     en: 'The steep lane winding down between the houses of Vidigal',
   },
+  /* Imersão Fulni-ô — described from media/imersao-fulni-o-vidapiena/README.md (03/11/2026). */
+  'fulnio-01': {
+    it: 'Il gruppo di ospiti con i membri della comunità Fulni-ô, con cocar e pitture, sotto la tettoia di paglia',
+    en: 'The group of guests with members of the Fulni-ô community, in headdresses and body paint, under the straw shelter',
+  },
+  'fulnio-04': {
+    it: 'Mani che lavorano le foglie nella bacinella per il bagno di erbe',
+    en: 'Hands working the leaves in a basin for the herbal bath',
+  },
+  'fulnio-97': {
+    it: 'Rami verdi alzati durante un momento di cerimonia sotto la tettoia della comunità',
+    en: 'Green branches raised during a ceremonial moment under the community shelter',
+  },
+  'fulnio-99': {
+    it: 'Il cerchio mano nella mano nella foresta, con un cocar in primo piano',
+    en: 'The hand-in-hand circle in the forest, a feather headdress in the foreground',
+  },
 };

@@ -40,6 +40,7 @@
  * will quote different euro figures.
  */
 import type { Locale } from '../i18n';
+import type { Tour } from '../data/tours';
 
 /** Booking channel "Default Channel" (427386) — public identifier, not a secret. */
 export const BOKUN_CHANNEL_UUID = 'd72739bc-dacd-4937-ba51-5d79fbfce9cb';
@@ -55,4 +56,16 @@ const BOKUN_CURRENCY = 'BRL';
 export function bokunCalendarSrc(bokunId: number, locale: Locale): string {
   const base = `https://widgets.bokun.io/online-sales/${BOKUN_CHANNEL_UUID}/experience-calendar/${bokunId}`;
   return `${base}?lang=${locale}&currency=${BOKUN_CURRENCY}`;
+}
+
+/**
+ * Does this tour have a live Bókun product to point the calendar at?
+ * `bokunId: 0` is the catalog's "not on Bókun yet" marker (a product that is still
+ * being created): every calendar surface — rail, card icon, booking section, the
+ * /prenota picker — checks this and falls back to the WhatsApp/Instagram path plus
+ * the "booking online coming soon" note instead of mounting a widget for an
+ * experience id that does not exist.
+ */
+export function hasBokunCalendar(tour: Pick<Tour, 'bokunId'>): boolean {
+  return tour.bokunId > 0;
 }

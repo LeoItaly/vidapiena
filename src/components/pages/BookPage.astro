@@ -27,9 +27,9 @@ import BokunDialog from '../BokunDialog.astro';
 import Price from '../Price.astro';
 import { SITE } from '../../data/site';
 import { TOURS } from '../../data/tours';
-import { bokunCalendarSrc } from '../../lib/bokun';
+import { bokunCalendarSrc, hasBokunCalendar } from '../../lib/bokun';
 import { getPhoto } from '../../lib/photos';
-import { t, pagePath, localeHref, absoluteUrl, type Locale } from '../../i18n';
+import { t, pagePath, localeHref, absoluteUrl, durationLabel, type Locale } from '../../i18n';
 
 interface Props {
   locale: Locale;
@@ -38,7 +38,9 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const path = 'prenota/';
 
-const picks = TOURS.map((tour) => {
+// Only tours that exist on Bókun get a tile: a tour with bokunId 0 (product still
+// being created) has no calendar to show and is booked through WhatsApp from its page.
+const picks = TOURS.filter(hasBokunCalendar).map((tour) => {
   const name = dict.tours.items[tour.id].name;
   return {
     tour,
@@ -123,7 +125,7 @@ const graph = {
               </span>
               <span class="flex grow flex-col p-3 md:p-4">
                 <span class="font-display text-base leading-tight font-bold md:text-lg">{p.name}</span>
-                <span class="eyebrow mt-1.5 text-paper/55">{dict.tours.hours(p.tour.durationHours)}</span>
+                <span class="eyebrow mt-1.5 text-paper/55">{durationLabel(dict, p.tour)}</span>
                 <span class="mt-auto pt-3 font-mono text-sm">
                   {p.tour.priceIsFrom && <span class="text-paper/60">{dict.tours.from} </span>}
                   <Price class="font-medium text-ouro" brl={p.tour.priceBRL} eur={p.tour.priceEUR} />

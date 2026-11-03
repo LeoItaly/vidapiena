@@ -4,8 +4,9 @@ import CalendarCta from './CalendarCta.astro';
 import Price from './Price.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import { getPhoto } from '../lib/photos';
+import { hasBokunCalendar } from '../lib/bokun';
 import type { Tour } from '../data/tours';
-import { t, pagePath, type Locale } from '../i18n';
+import { t, pagePath, durationLabel, type Locale } from '../i18n';
 
 interface Props {
   tour: Tour;
@@ -49,7 +50,7 @@ const detailHref = pagePath(locale, `tour/${tour.slug}/`);
   <div class="flex grow flex-col p-6 md:p-7">
     <h3 class="font-display text-2xl font-bold">{copy.name}</h3>
     <p class="eyebrow mt-2 text-ink/55">
-      {dict.tours.hours(tour.durationHours)} · {dict.tours.maxPeople(tour.maxGroup)}
+      {durationLabel(dict, tour)} · {dict.tours.maxPeople(tour.maxGroup)}
     </p>
     <p class="mt-4 grow text-[0.95rem] leading-relaxed text-ink-soft">{copy.hook}</p>
 
@@ -79,7 +80,8 @@ const detailHref = pagePath(locale, `tour/${tour.slug}/`);
         bokun.io until it is clicked. */}
     <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-3">
       <a href={detailHref} class="btn btn-primary text-sm">{dict.tours.ctaDetail}</a>
-      <CalendarCta tour={tour} locale={locale} variant="ghost-ink" iconOnly />
+      {/* No calendar icon for a tour with no Bókun product yet (bokunId 0). */}
+      {hasBokunCalendar(tour) && <CalendarCta tour={tour} locale={locale} variant="ghost-ink" iconOnly />}
       <WhatsAppButton locale={locale} tour={tour} variant="ghost-ink" class="text-sm" />
     </div>
   </div>

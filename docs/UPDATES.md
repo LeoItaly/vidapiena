@@ -2,6 +2,47 @@
 
 > Newest first. One entry per working session.
 
+## 2026-11-03 — Fifth tour: Imersão Fulni-ô (`/tour/imersao-fulni-o/`) 🌿
+
+Francesco's new 5-day / 4-night trip with the Fulni-ô indigenous people in Águas Belas (Pernambuco),
+departing from Recife. Added end to end with the `add-tour-package` skill; every fact and all the IT/EN
+copy come from `Context Knowledge/Imersao Fulni-o/Imersao Fulni-o - Testi Pubblicati e Decisioni.md`
+(§0 facts, §1 IT, §2 EN — several facts are marked [IPOTESI] there, pending Francesco).
+
+- **`src/data/tours.ts`:** `TourId` + `'fulnio'`, slug `imersao-fulni-o`, `P5D`, min 2 / max 10,
+  R$5.490 / **€960**, no child price, no tiers, `otaLinks: {}` (listings being created, not live),
+  `meetingPoint` "Aeroporto di Recife (REC)". Three new optional fields: **`durationDays`** (multi-day
+  label), **`meetingCity`** (JSON-LD `addressLocality` + llms-full; default Rio) and **`sharedFaq`**
+  (`false` keeps the favela/Rio `faqCommon` block off a page — the Fulni-ô page shows only its own 6 FAQ,
+  which carry its own 30/15-day cancellation terms instead of the Rio 48 h rule).
+- **Duration labels:** new `durationLabel(dict, tour)` in `src/i18n/index.ts` + `dict.tours.days()` in
+  both dictionaries; every surface that printed `dict.tours.hours(tour.durationHours)` now goes through
+  it (TourPage facts row + "other tours", BookingRail, TourCard, BookPage, llms-full.txt) → "5 giorni"
+  / "5 days", never "120 ore".
+- **⚠️ `bokunId: 0` — the Bókun product does not exist yet.** New `hasBokunCalendar(tour)` in
+  `src/lib/bokun.ts` (`bokunId > 0`). With 0: BookingRail shows price + WhatsApp + the new
+  `booking.calendarPending` note instead of the inline calendar; TourBooking shows the "Prenotazione
+  online in arrivo / Online booking coming soon" block instead of the calendar CTA; TourCard renders no
+  calendar icon; `/prenota` lists only the four Rio tours. **To switch the widget on: set the real
+  Bókun experience id in `tours.ts` — nothing else to change.**
+- **Photos:** `media/imersao-fulni-o-vidapiena/` → manifest + `npm run photos`: `tour-fulnio` (card,
+  1200, 246 KB), `fulnio-01` (hero, 1500, 356 KB), `fulnio-04` (317 KB), `fulnio-97` (385 KB),
+  `fulnio-99` (1000, 397 KB). Alt texts in `gallery-alt.ts`. The card image reuses the hero source
+  (foto-01 is the only landscape frame).
+- **Ripple (IT + EN):** `tours.heading` → "I cinque tour / The five tours"; `tours.sub` and
+  `contact.logisticsItems[0]` now say departures are daily *in Rio* (Fulni-ô: Saturdays, on request,
+  30 days ahead); `finalCta.sub`; home + about meta descriptions and `about.story[1]` name the trip;
+  `hero.kicker` stays on one line by dropping the least-known name (Tavares Bastos) per the skill —
+  revert if Leo prefers the wrap; `llms.txt` heading + full bullet + key facts; `related.ts`
+  `EXTRA_TOUR_POSTS.fulnio: []`. Favela enumerations and every "four OTA platforms" string untouched.
+- **Blog pair:** `fulni-o-chi-sono-e-come-si-visitano` (IT + EN, `relatedTour: fulnio`, cover
+  `tour-fulnio`) — "Chi sono i Fulni-ô e come si visita la loro comunità".
+- **Compliance:** no traditional medicine or substance is named anywhere on the site; spiritual
+  moments are "facoltativi e guidati dalla comunità"; never "tribù".
+- **Grid:** five cards in a 2-column grid → the last card sits alone, full width, on the final row.
+- Pending: Bókun id, OTA links, `Context Knowledge/note tours.md` (parent agent), Francesco's
+  confirmation of the [IPOTESI] facts.
+
 ## 2026-10-16 — Privacy policy: `/privacy` · `/en/privacy` 🔒
 
 Meta's App Review (Francesco's portfolio becoming a WhatsApp Tech Provider, so the bot can move to

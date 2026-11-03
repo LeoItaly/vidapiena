@@ -9,7 +9,7 @@ export const en: typeof it = {
   meta: {
     title: 'Favela tours in Rio de Janeiro with an Italian guide — Vidapiena',
     description:
-      'Walking tours of Rio’s favelas — Rocinha, Vidigal, Tavares Bastos — and the full-day "Un Giorno a Rio" city tour with Francesco, Italian guide in Rio de Janeiro for 9 years. Tours in English, Italian and Portuguese. Small groups, mototaxi included, from €58 per person.',
+      'Walking tours of Rio’s favelas — Rocinha, Vidigal, Tavares Bastos —, the full-day "Un Giorno a Rio" city tour and five days with the Fulni-ô people in Pernambuco, with Francesco, Italian guide in Rio de Janeiro for 9 years. Tours in English, Italian and Portuguese. Small groups, from €58 per person.',
     ogAlt: 'The Vidapiena logo spray-painted on a wall in Rio',
   },
 
@@ -44,7 +44,9 @@ export const en: typeof it = {
   },
 
   hero: {
-    kicker: 'Rocinha · Vidigal · Tavares Bastos · Un Giorno a Rio',
+    /* One line: with the fifth tour (03/11/2026) the least-known name (Tavares
+       Bastos) left the kicker rather than wrapping — add-tour-package skill rule. */
+    kicker: 'Rocinha · Vidigal · Un Giorno a Rio · Imersão Fulni-ô',
     h1: ['Favela tours in Rio de Janeiro,', 'with an Italian guide.'],
     sub: 'I’m Francesco — Italian, 9 years in Rio. I take you on foot through the real life of the community: small groups, mototaxi included, in English, Italian or Portuguese, from €58 per person.',
     ctaTours: 'See the tours',
@@ -71,11 +73,13 @@ export const en: typeof it = {
   },
 
   tours: {
-    heading: 'The four tours',
-    sub: 'Departing daily · minimum 2 people',
+    heading: 'The five tours',
+    sub: 'Daily departures in Rio · minimum 2 people',
     from: 'from',
     perPerson: 'per person',
     hours: (h: number) => (h === 2.5 ? '2.5 hours' : `${h} hours`),
+    /* Multi-day trips (Tour.durationDays) — see durationLabel() in i18n/index.ts. */
+    days: (d: number) => (d === 1 ? '1 day' : `${d} days`),
     maxPeople: (n: number) => `max ${n} people`,
     ctaDetail: 'See the tour',
     items: {
@@ -100,10 +104,18 @@ export const en: typeof it = {
         hook: 'Christ the Redeemer, Santa Teresa, the Selarón Steps and Sugarloaf in a single day: private car or van with driver, hotel pick-up, buffet lunch included.',
         note: 'Full day · everything included',
       },
+      /* Product name stays in Portuguese in both locales. Copy from
+         `Context Knowledge/Imersao Fulni-o/Imersao Fulni-o - Testi Pubblicati e Decisioni.md` §2. */
+      fulnio: {
+        name: 'Imersão Fulni-ô',
+        hook: 'Five days with the Fulni-ô people in Águas Belas, Pernambuco: body painting, a trek to the ancestors’ mountains, a waterfall bath and evenings in a circle with the community. Departs from Recife with Francesco.',
+        note: '5 days · 4 nights · adults only',
+      },
     },
   },
 
-  /* The 4 tour detail pages. Verified facts from note tours.md only. */
+  /* The tour detail pages. Verified facts from note tours.md only (Imersão Fulni-ô:
+     the sheet in Context Knowledge/Imersao Fulni-o/). */
   tourPage: {
     breadcrumbTours: 'Tours',
     factsDuration: 'Duration',
@@ -315,18 +327,76 @@ export const en: typeof it = {
           },
         ],
       },
+      /* Imersão Fulni-ô (03/11/2026). Not a Rio tour: the page does NOT show faqCommon
+         (tours.ts → sharedFaq: false), so these questions cover everything. OTA
+         compliance rule: spiritual moments are "optional and community-led" — never
+         the name of a traditional medicine or substance. */
+      fulnio: {
+        metaTitle: 'Imersão Fulni-ô — 5 days with an Italian guide | Vidapiena',
+        metaDescription:
+          'Five days in the Fulni-ô community of Águas Belas, Pernambuco, with Francesco, Italian guide in Brazil: body painting, trekking and waterfall, a sacred-object workshop, evenings in a circle. Max 10 people, €960 per person, all-inclusive from Recife.',
+        kicker: 'Vidapiena Originals · 5 days',
+        longDesc: [
+          'Three hundred kilometres from Recife, in the dry inland of Pernambuco, live the Fulni-ô: thirteen indigenous peoples share the state, and they are the ones who kept their language, Yaathe, alive along with their rituals and festivals. The village sits right next to the small town of Águas Belas — bank, church and shops a short walk away — and the houses are brick, but the rituals happen in the forest. For five days you live there, in a tent, as the community’s guest.',
+          'We leave Recife on Saturday at noon in a chartered car and reach the village around five in the afternoon: the community welcomes the group, we pitch the tents, eat dinner and sit in a first circle of introductions. The days that follow run on the community’s rhythm: body painting in the morning with urucum, jenipapo and charcoal, and the story of what each mark means; a trek to the mountains where the ancestors lived, gathering medicinal plants and bathing in the waterfall; a workshop to make your own sacred object; the children’s songs and a meditation circle. Evenings are for partilhas — sharing what the day was. The spiritual moments are optional and led by the community, not by us.',
+          'I leave Recife with you and stay with the group until we are back: I translate, I explain, I am the bridge between Europe and a Brazil almost no visitor gets to see. Ten people at most, adults only. I’m Francesco, Italian, nine years in Brazil; I guide in English, Italian and Portuguese. What you see is not a show for tourists. It is a living culture, and we enter it quietly.',
+        ],
+        highlights: [
+          'The body-painting ritual with urucum, jenipapo and charcoal',
+          'The trek to the ancestors’ mountains and the waterfall bath',
+          'A workshop to make your own sacred object',
+          'The community children’s songs and a meditation circle',
+          'Evenings in a circle, the partilhas, the communal dinner',
+          'Francesco with the group from the first day to the last, Recife to Recife',
+        ],
+        includes: [
+          'Return transfer Recife ↔ village (300 km each way)',
+          '4 nights in a tent in the community (tents provided)',
+          'Breakfast, lunch, dinner and a snack every day',
+          'All activities with the Fulni-ô community',
+          'Welcome kit: cup, cutlery and traditional items',
+          'Francesco as your guide, in English or Italian',
+        ],
+        meetingNote: 'We meet at Recife International Airport – Guararapes (REC), Arrivals hall (Desembarque), at 11:00 on day 1, and leave together by car for Águas Belas. On day 5 I bring you back to Recife airport by 18:00 — book your flight home after 20:00. Dates are agreed with Francesco: Saturday departures, at least 30 days ahead.',
+        faq: [
+          {
+            q: 'Where and when do we meet?',
+            a: 'At Recife International Airport – Guararapes (REC), Arrivals hall, at 11:00 on day 1: from there we drive together to Águas Belas, 300 kilometres away. On day 5 I bring you back to the airport by 18:00, so book your flight home after 20:00. Saturday departures, on request, at least 30 days ahead.',
+          },
+          {
+            q: 'What is included in the price?',
+            a: '€960 per person (R$5,490). It includes the return transfer Recife ↔ village, 4 nights in a tent in the community, breakfast, lunch, dinner and a snack every day, all activities with the Fulni-ô community, the welcome kit, and me as your guide from the first day to the last, in English or Italian. Not included: flights to and from Recife, handicrafts, personal expenses, travel insurance and tips.',
+          },
+          {
+            q: 'Where do we sleep and what should I bring?',
+            a: 'In a tent, in the community, with no hotel comforts: the tents are provided by the community and we pitch them together on day 1. Bring a sleeping bag or light sheets, a torch, closed shoes for the trek, swimsuit and towel, insect repellent, sunscreen, a water bottle, comfortable clothes, some cash for handicrafts and your ID.',
+          },
+          {
+            q: 'Do I need to be fit? Is it suitable for children?',
+            a: 'The day-3 trek needs ordinary fitness, nothing more. The trip is for adults only: you sleep in a tent and take part in the life of the community.',
+          },
+          {
+            q: 'Are the spiritual moments compulsory? Can I take photos?',
+            a: 'No: the herbal bath, the smoke cleansing and the healing and meditation circles are optional and led by the community, not by us. Some ceremonies cannot be photographed — I will tell you on the spot. Otherwise, as always, no photos of people without asking first.',
+          },
+          {
+            q: 'How do I book, and what if I cancel?',
+            a: 'The date is agreed with me: message me on WhatsApp or DM me on Instagram (@vidapiena) at least 30 days ahead. Cancel more than 30 days before and I refund everything; between 15 and 30 days, 50%; less than 15 days or no-show, no refund. If I have to cancel (minimum not reached or force majeure) you choose: a new date or a full refund.',
+          },
+        ],
+      },
     },
   },
 
   about: {
     metaTitle: 'The guide — Francesco, Italian in Rio de Janeiro | Vidapiena',
     metaDescription:
-      'Francesco is an Italian tour guide who has lived in Rio de Janeiro for 9 years: favela tours in Rocinha, Vidigal and Tavares Bastos and the full-day "Un Giorno a Rio" city tour, in English, Italian and Portuguese.',
+      'Francesco is an Italian tour guide who has lived in Rio de Janeiro for 9 years: favela tours in Rocinha, Vidigal and Tavares Bastos, the full-day "Un Giorno a Rio" city tour and five days with the Fulni-ô people in Pernambuco, in English, Italian and Portuguese.',
     kicker: 'The guide',
     heading: 'Francesco. Italian, carioca by adoption.',
     story: [
       'I’m Francesco, Italian, and I’ve lived in Rio de Janeiro for 9 years. Vidapiena — "full life" — is the name I gave to my way of being here: inside the city, not in front of it.',
-      'I take people into the communities of Rocinha, Vidigal and Tavares Bastos, and around the city with "Un Giorno a Rio". Walking tours, small groups, mototaxi included: you ride up and walk down, stopping where life happens.',
+      'I take people into the communities of Rocinha, Vidigal and Tavares Bastos, and around the city with "Un Giorno a Rio". Walking tours, small groups, mototaxi included: you ride up and walk down, stopping where life happens. And with "Imersão Fulni-ô" I take small groups out of Rio: five days as guests of the Fulni-ô people in Águas Belas, Pernambuco.',
       'I guide in Italian — my language — and in English and Portuguese when the group is mixed. The stories I tell come from people I know: families, artists, people born in the community.',
     ],
     /* "You’ll also find me on …" — rendered with real platform links in
@@ -364,7 +434,7 @@ export const en: typeof it = {
       'Book with me: message me on WhatsApp or DM me on Instagram and we’ll sort out the date and availability, tailored to you. You’ll also find me on the platforms below.',
     logisticsHeading: 'Good to know',
     logisticsItems: [
-      'Departing daily · minimum 2 people.',
+      'Daily departures in Rio · minimum 2 people. "Imersão Fulni-ô" leaves from Recife on Saturdays, on request, at least 30 days ahead.',
       'Every favela tour starts from the meeting point at the foot of the community; "Un Giorno a Rio" includes hotel pick-up.',
       'Mototaxi and the community visitation fee are included in the favela tours.',
     ],
@@ -437,7 +507,7 @@ export const en: typeof it = {
 
   finalCta: {
     heading: 'Ready to see the real Rio?',
-    sub: 'Four tours, daily departures, guided in English, Italian or Portuguese. Pick yours — see you in Rio.',
+    sub: 'Five tours, daily departures in Rio, guided in English, Italian or Portuguese. Pick yours — see you in Brazil.',
     ctaTours: 'See the tours',
     instagramLabel: 'Follow me on Instagram',
     tiktokLabel: 'Follow me on TikTok',
@@ -482,6 +552,11 @@ export const en: typeof it = {
     calendarNote: 'Secure online payment with PayPal or card, charged in Brazilian reais (R$): your booking is confirmed straight away. Free cancellation up to 48 hours before.',
     /* The iframe title — what screen readers and the frame list read out. */
     calendarFrameTitle: (name: string) => `Availability calendar — ${name}`,
+    /* Tour with no Bókun product yet (tours.ts → bokunId 0): no calendar, this note in
+       place of the widget. Disappears on its own once the id is set. */
+    calendarPendingEyebrow: 'Online booking coming soon',
+    calendarPending:
+      'Dates are agreed with Francesco: message me on WhatsApp or DM me on Instagram and we will fix the departure together. Online booking with a live calendar is coming soon.',
     calendarAria: (name: string) => `See the free dates for ${name}`,
   },
 

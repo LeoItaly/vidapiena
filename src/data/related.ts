@@ -29,6 +29,7 @@ export const EXTRA_TOUR_POSTS: Record<TourId, string[]> = {
   vidigal: ['visitare-una-favela-e-sicuro'],
   tavares: ['visitare-una-favela-e-sicuro'],
   giorno: [],
+  fulnio: [],
 };
 
 export interface RelatedItem {

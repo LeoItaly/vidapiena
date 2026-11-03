@@ -9,6 +9,7 @@
   { "src": "media/favela-tour-vidigal/image00012.jpeg", "out": "tour-vidigal.jpg", "maxW": 1200 },
   { "src": "media/favela-tour-tavares-bastos/image00007.jpeg", "out": "tour-tavares.jpg", "maxW": 1200 },
   { "src": "media/un-giorno-a-rio-vidapiena/image00007.jpeg", "out": "tour-giorno.jpg", "maxW": 1200 },
+  { "src": "media/imersao-fulni-o-vidapiena/foto-01-gruppo-con-la-comunita-sotto-la-oca.jpeg", "out": "tour-fulnio.jpg", "maxW": 1200 },
 
   { "src": "media/favela-tour-vidigal/image00008.jpeg", "out": "marquee-1.jpg", "maxW": 1200 },
   { "src": "media/favela-tour-vidigal/image00007.jpeg", "out": "marquee-2.jpg", "maxW": 1200 },
@@ -49,5 +50,10 @@
   { "src": "media/un-giorno-a-rio-vidapiena/image00004.jpeg", "out": "giorno-04.jpg", "maxW": 1600 },
   { "src": "media/un-giorno-a-rio-vidapiena/image00005.jpeg", "out": "giorno-05.jpg", "maxW": 2000 },
   { "src": "media/un-giorno-a-rio-vidapiena/image00006.jpeg", "out": "giorno-06.jpg", "maxW": 2000 },
-  { "src": "media/un-giorno-a-rio-vidapiena/image00009.jpeg", "out": "giorno-09.jpg", "maxW": 2000 }
+  { "src": "media/un-giorno-a-rio-vidapiena/image00009.jpeg", "out": "giorno-09.jpg", "maxW": 2000 },
+
+  { "src": "media/imersao-fulni-o-vidapiena/foto-01-gruppo-con-la-comunita-sotto-la-oca.jpeg", "out": "fulnio-01.jpg", "maxW": 1500 },
+  { "src": "media/imersao-fulni-o-vidapiena/foto-04-banho-de-ervas-mani-nella-bacinella.jpeg", "out": "fulnio-04.jpg", "maxW": 1600 },
+  { "src": "media/imersao-fulni-o-vidapiena/foto-97-rituale-rami-alzati-sotto-la-oca.jpeg", "out": "fulnio-97.jpg", "maxW": 1600 },
+  { "src": "media/imersao-fulni-o-vidapiena/foto-99-roda-mano-nella-mano-nella-foresta.jpeg", "out": "fulnio-99.jpg", "maxW": 1000 }
 ]

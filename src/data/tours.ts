@@ -1,12 +1,13 @@
 /**
- * The 4-tour catalog — operational facts only (no copy; copy lives in src/i18n/).
- * Source of truth: `Context Knowledge/note tours.md` (verified 21 Jul 2026).
+ * The tour catalog (5 since 03/11/2026) — operational facts only (no copy; copy lives in src/i18n/).
+ * Source of truth: `Context Knowledge/note tours.md` (verified 21 Jul 2026); the Fulni-ô facts come
+ * from `Context Knowledge/Imersao Fulni-o/Imersao Fulni-o - Testi Pubblicati e Decisioni.md` (03/11/2026).
  * Prices: BRL is the real on-the-ground settlement currency; the site DISPLAYS
  * the EUR twin for every visitor (client decision 01/09/2026 — reverses the
  * 19/08 R$-only display, and drops the three favela tours from R$360 to R$300).
  */
 
-export type TourId = 'rocinha' | 'vidigal' | 'tavares' | 'giorno';
+export type TourId = 'rocinha' | 'vidigal' | 'tavares' | 'giorno' | 'fulnio';
 
 export interface Tour {
   id: TourId;
@@ -14,8 +15,14 @@ export interface Tour {
   slug: string;
   /** ISO-8601 duration for JSON-LD (PT3H = 3 hours) */
   isoDuration: string;
-  /** Human duration is locale-formatted in the dictionaries */
+  /** Human duration is locale-formatted in the dictionaries (dict.tours.hours) */
   durationHours: number;
+  /**
+   * Multi-day trip: when set, every duration label renders "N giorni / N days"
+   * (dict.tours.days via durationLabel() in src/i18n) instead of hours.
+   * `durationHours` then just records the total and is never shown.
+   */
+  durationDays?: number;
   minPax: number;
   maxGroup: number;
   /** Adult retail price per person, BRL — aligned to the OTA displayed price (rate parity, 19/08/2026). */
@@ -44,6 +51,16 @@ export interface Tour {
    */
   bokunId: number;
   meetingPoint: string;
+  /**
+   * City of the meeting point for the JSON-LD itinerary address and llms-full.txt.
+   * Defaults to Rio de Janeiro — set only for a trip that starts elsewhere.
+   */
+  meetingCity?: string;
+  /**
+   * `false` keeps the shared favela/Rio FAQ block (dict.tourPage.faqCommon) off this
+   * tour's page — the tour then shows only its own `faq`. Default: shared block on.
+   */
+  sharedFaq?: boolean;
   /** Photo key into src/assets/photos/ (filled by the M1 manifest) */
   image: string;
   /**
@@ -224,5 +241,31 @@ export const TOURS: Tour[] = [
       /* ⚠ Civitatis sells this as private, per-group, Italian-only */
       civitatis: 'https://www.civitatis.com/it/rio-de-janeiro/tour-privato-rio-janeiro/',
     },
+  },
+  {
+    /* Imersão Fulni-ô — 5 days / 4 nights with the Fulni-ô people in Águas Belas
+       (Pernambuco), departing from Recife. Not a Rio tour: Saturday departures on
+       request (date agreed with Francesco, 30+ days ahead), adults only, max 10.
+       Facts: `Context Knowledge/Imersao Fulni-o/Imersao Fulni-o - Testi Pubblicati
+       e Decisioni.md` §0 (03/11/2026) — several marked [IPOTESI] there, pending
+       Francesco's confirmation. R$5.490 → €960 (÷5.743, rounded up). */
+    id: 'fulnio',
+    slug: 'imersao-fulni-o',
+    isoDuration: 'P5D',
+    durationHours: 120, // 5 × 24 h — label comes from durationDays
+    durationDays: 5,
+    minPax: 2,
+    maxGroup: 10,
+    priceBRL: 5490,
+    priceEUR: 960,
+    priceIsFrom: false,
+    bokunId: 1344189, // Bókun experience created 03/11/2026 (on request, Saturdays, min 2 / max 10)
+    meetingPoint: 'Aeroporto di Recife (REC)',
+    meetingCity: 'Recife',
+    sharedFaq: false,
+    image: 'tour-fulnio',
+    galleryKeys: ['fulnio-01', 'fulnio-04', 'fulnio-97', 'fulnio-99'],
+    /* OTA listings are being created (03/11/2026) and are not live yet → no badges. */
+    otaLinks: {},
   },
 ];

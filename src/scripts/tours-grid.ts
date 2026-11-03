@@ -5,7 +5,7 @@ import './motion-tokens';
 gsap.registerPlugin(ScrollTrigger);
 
 /*
- * The tours grid — all four cards visible at once. What remains of the old
+ * The tours grid — every card visible at once. What remains of the old
  * deck's 3D is an entrance and a hover: cards rise out of the depth corridor
  * (translateZ) with a stagger the first time the grid scrolls in, and on fine
  * pointers a quickTo tilt (±3°) keeps the stage alive. Depth stays transform +

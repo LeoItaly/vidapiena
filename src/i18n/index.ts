@@ -1,6 +1,7 @@
 import { it } from './it';
 import { en } from './en';
 import { SITE } from '../data/site';
+import type { Tour } from '../data/tours';
 
 export type Locale = 'it' | 'en';
 export const LOCALES: Locale[] = ['it', 'en'];
@@ -11,6 +12,16 @@ const dictionaries: Record<Locale, Dict> = { it, en };
 
 export function t(locale: Locale): Dict {
   return dictionaries[locale];
+}
+
+/**
+ * The human duration of a tour in one locale — "3 ore" / "2.5 hours" for the
+ * day tours, "5 giorni" / "5 days" for a multi-day trip (Tour.durationDays).
+ * Every surface that prints a duration goes through here so a multi-day tour can
+ * never render as "120 ore".
+ */
+export function durationLabel(dict: Dict, tour: Pick<Tour, 'durationHours' | 'durationDays'>): string {
+  return tour.durationDays ? dict.tours.days(tour.durationDays) : dict.tours.hours(tour.durationHours);
 }
 
 /**

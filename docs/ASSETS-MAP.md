@@ -29,6 +29,7 @@ Real tour photos, one folder per tour — **primary imagery for the website**:
 | `media/favela-tour-vidigal/` | Vidigal tour photos |
 | `media/favela-tour-tavares-bastos/` | Tavares Bastos tour photos |
 | `media/un-giorno-a-rio-vidapiena/` | Full-day city tour photos (Cristo, Santa Teresa, Selarón, Sugarloaf) |
+| `media/imersao-fulni-o-vidapiena/` | Imersão Fulni-ô (Águas Belas, PE): 4 photos → `tour-fulnio`, `fulnio-01/04/97/99` + 6 low-res videos (not used); see its README |
 | `media/foto-profilo-varie-opzioni-attuali-di-foto-a-rio/` | Profile photo options for About/hero |
 
 Before web use: select → edit/crop → export responsive AVIF/WebP into the site's asset pipeline. Never hotlink originals.

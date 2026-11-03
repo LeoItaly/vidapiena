@@ -1,8 +1,8 @@
 ---
 /**
- * The tour detail template — one component, four tours, two locales.
+ * The tour detail template — one component, every tour, two locales.
  * Everything variable comes from tours.ts (facts) + the tourPage dictionary
- * (copy), so the four pages can never drift structurally.
+ * (copy), so the pages can never drift structurally.
  */
 import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -21,7 +21,7 @@ import { SITE } from '../../data/site';
 import { TOURS, type Tour } from '../../data/tours';
 import { postsForTour } from '../../data/related';
 import { GALLERY_ALT } from '../../data/gallery-alt';
-import { t, pagePath, localeHref, absoluteUrl, type Locale } from '../../i18n';
+import { t, pagePath, localeHref, absoluteUrl, durationLabel, type Locale } from '../../i18n';
 
 interface Props {
   locale: Locale;
@@ -31,8 +31,11 @@ const { locale, tour } = Astro.props;
 const dict = t(locale);
 const copy = dict.tourPage.items[tour.id];
 // Tour-specific questions first (they carry this tour's real numbers), then the
-// shared block. One array drives both the visible accordion and the FAQPage JSON-LD.
-const faqItems = [...copy.faq, ...dict.tourPage.faqCommon];
+// shared Rio/favela block — unless the tour opts out (sharedFaq: false, e.g. the
+// Fulni-ô trip, where "is a favela safe?" would be off-topic). One array drives
+// both the visible accordion and the FAQPage JSON-LD.
+const faqItems =
+  tour.sharedFaq === false ? copy.faq : [...copy.faq, ...dict.tourPage.faqCommon];
 const card = dict.tours.items[tour.id];
 const path = `tour/${tour.slug}/`;
 const pageUrl = absoluteUrl(pagePath(locale, path));
@@ -59,7 +62,7 @@ const jsonImage = heroPhoto ? await getImage({ src: heroPhoto, format: 'jpeg', w
 // only facts.slice(0,3), so the price entry appears in the top strip alone.
 type Fact = { k: string; v?: string; price?: { brl: number; eur: number; from: boolean } };
 const facts: Fact[] = [
-  { k: dict.tourPage.factsDuration, v: dict.tours.hours(tour.durationHours) },
+  { k: dict.tourPage.factsDuration, v: durationLabel(dict, tour) },
   { k: dict.tourPage.factsGroup, v: dict.tourPage.groupValue(tour.minPax, tour.maxGroup) },
   { k: dict.tourPage.factsLanguages, v: dict.tourPage.languagesValue },
   {
@@ -103,7 +106,7 @@ const graph = {
         name: tour.meetingPoint,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Rio de Janeiro',
+          addressLocality: tour.meetingCity ?? 'Rio de Janeiro',
           addressCountry: 'BR',
         },
       },
@@ -334,7 +337,7 @@ const graph = {
                     {dict.tours.items[other.id].name}
                   </span>
                   <span class="font-mono text-sm text-ink/60 tabular-nums">
-                    {dict.tours.hours(other.durationHours)} ·{' '}
+                    {durationLabel(dict, other)} ·{' '}
                     {other.priceIsFrom ? `${dict.tours.from} ` : ''}
                     <Price brl={other.priceBRL} eur={other.priceEUR} />
                   </span>

@@ -21,7 +21,11 @@ const o = SITE.origin;
 const dict = t('en');
 
 const durationText = (tour: Tour) =>
-  tour.durationHours === 2.5 ? '2.5 hours' : `${tour.durationHours} hours`;
+  tour.durationDays
+    ? `${tour.durationDays} days`
+    : tour.durationHours === 2.5
+      ? '2.5 hours'
+      : `${tour.durationHours} hours`;
 
 const priceText = (tour: Tour) => {
   if (tour.priceTiers) {
@@ -47,7 +51,7 @@ const tourBlocks = TOURS.map((tour) => {
 - Duration: ${durationText(tour)}
 - Group: min ${tour.minPax}, max ${tour.maxGroup} people
 - Price: ${priceText(tour)}
-- Meeting point: ${tour.meetingPoint}, Rio de Janeiro
+- Meeting point: ${tour.meetingPoint}, ${tour.meetingCity ?? 'Rio de Janeiro'}
 - Included:
 ${includes}
 - Page: ${o}/tour/${tour.slug}/ · EN: ${o}/en/tour/${tour.slug}/
@@ -111,7 +115,7 @@ ${articles.map((a) => `- ${a.title}\n  IT: ${o}/blog/${a.slug}/ · EN: ${o}/en/b
 
 - Home (IT): ${o}/ · EN: ${o}/en/
 - The guide: ${o}/la-guida/ · EN: ${o}/en/la-guida/
-- Book (live availability calendar, all four tours): ${o}/prenota/ · EN: ${o}/en/prenota/
+- Book (live availability calendar, the four Rio tours): ${o}/prenota/ · EN: ${o}/en/prenota/
 - Contact: ${o}/contatti/ · EN: ${o}/en/contatti/
 - Blog: ${o}/blog/ · EN: ${o}/en/blog/
 `;

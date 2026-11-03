@@ -1,6 +1,7 @@
 ---
 /**
- * The catalogue, second thing on the page — all four tours on stage at once.
+ * The catalogue, second thing on the page — every tour on stage at once (five
+ * since 03/11/2026: two columns from md, so an odd count leaves the last card alone).
  * The old one-at-a-time depth corridor is gone; depth is now an entrance
  * (cards rise from translateZ with a stagger, see tours-grid.ts) plus a light
  * pointer tilt. The static path renders this exact grid untouched.
@@ -45,7 +46,7 @@ const dict = t(locale);
     </ul>
   </div>
 
-  {/* One modal for all four cards — each CalendarCta just re-points it. */}
+  {/* One modal for every card — each CalendarCta just re-points it. */}
   <BokunDialog locale={locale} />
 </section>
 
