@@ -30,8 +30,8 @@ export const GALLERY_ALT: Record<string, Record<Locale, string>> = {
     en: 'The group of guests with members of the Fulni-ô community, in headdresses and body paint, under the straw shelter',
   },
   'fulnio-04': {
-    it: 'Mani che lavorano le foglie nella bacinella per il bagno di erbe',
-    en: 'Hands working the leaves in a basin for the herbal bath',
+    it: 'Mani che lavorano le foglie nella bacinella, in aldeia',
+    en: 'Hands working leaves in a basin, in the village',
   },
   'fulnio-97': {
     it: 'Rami verdi alzati durante un momento di cerimonia sotto la tettoia della comunità',

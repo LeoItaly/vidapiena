@@ -338,7 +338,7 @@ export const en: typeof it = {
         kicker: 'Vidapiena Originals · 5 days',
         longDesc: [
           'Three hundred kilometres from Recife, in the dry inland of Pernambuco, live the Fulni-ô: thirteen indigenous peoples share the state, and they are the ones who kept their language, Yaathe, alive along with their rituals and festivals. The village sits right next to the small town of Águas Belas — bank, church and shops a short walk away — and the houses are brick, but the rituals happen in the forest. For five days you live there, in a tent, as the community’s guest.',
-          'We leave Recife on Saturday at noon in a chartered car and reach the village around five in the afternoon: the community welcomes the group, we pitch the tents, eat dinner and sit in a first circle of introductions. The days that follow run on the community’s rhythm: body painting in the morning with urucum, jenipapo and charcoal, and the story of what each mark means; a trek to the mountains where the ancestors lived, gathering medicinal plants and bathing in the waterfall; a workshop to make your own sacred object; the children’s songs and a meditation circle. Evenings are for partilhas — sharing what the day was. The spiritual moments are optional and led by the community, not by us.',
+          'We leave Recife on Saturday at noon in a chartered car and reach the village around five in the afternoon: the community welcomes the group, we pitch the tents, eat dinner and sit in a first circle of introductions. The days that follow run on the community’s rhythm: body painting in the morning with urucum, jenipapo and charcoal, and the story of what each mark means; a trek to the mountains where the ancestors lived, a walk through the forest and a bath in the waterfall; a workshop to make your own sacred object; the children’s songs and a meditation circle. Evenings are for partilhas — sharing what the day was. The spiritual moments are optional and led by the community, not by us.',
           'I leave Recife with you and stay with the group until we are back: I translate, I explain, I am the bridge between Europe and a Brazil almost no visitor gets to see. Ten people at most, adults only. I’m Francesco, Italian, nine years in Brazil; I guide in English, Italian and Portuguese. What you see is not a show for tourists. It is a living culture, and we enter it quietly.',
         ],
         highlights: [
@@ -377,7 +377,7 @@ export const en: typeof it = {
           },
           {
             q: 'Are the spiritual moments compulsory? Can I take photos?',
-            a: 'No: the herbal bath, the smoke cleansing and the healing and meditation circles are optional and led by the community, not by us. Some ceremonies cannot be photographed — I will tell you on the spot. Otherwise, as always, no photos of people without asking first.',
+            a: 'No: the healing and meditation circles and the other spiritual moments are optional and led by the community, not by us. Some ceremonies cannot be photographed — I will tell you on the spot. Otherwise, as always, no photos of people without asking first.',
           },
           {
             q: 'How do I book, and what if I cancel?',

@@ -59,13 +59,13 @@ prepara ad accoglierlo.
   accoglienza della comunità, cerchio di presentazione, montaggio delle tende,
   cena. Consegna del kit di benvenuto (tazza, posate, oggetti tradizionali) ed
   esposizione dell’artigianato.
-- **Giorno 2 — Le pitture.** Dopo la colazione, bagno di erbe e defumação; poi
-  il rituale delle pitture corporali e il racconto di cosa rappresentano
+- **Giorno 2 — Le pitture.** Dopo la colazione, il rituale delle pitture
+  corporali e il racconto di cosa rappresentano
   urucum, jenipapo e carvão. Nel pomeriggio la comunità presenta le proprie
   tradizioni e i propri oggetti; la sera un cerchio guidato dalla comunità,
   facoltativo.
 - **Giorno 3 — La montagna.** Trekking sulle montagne degli antenati,
-  raccolta delle piante medicinali, gli alberi sacri, il bagno nella cascata.
+  la foresta, gli alberi sacri, il bagno nella cascata.
   Pomeriggio: laboratorio per costruire il proprio oggetto sacro. Sera:
   partilhas, si parla di quello che si è vissuto.
 - **Giorno 4 — I bambini e il cerchio.** Presentazione e canti dei bambini
@@ -74,10 +74,10 @@ prepara ad accoglierlo.
 - **Giorno 5 — Rientro.** Colazione, ultimo cerchio di saluto, pranzo e
   partenza per Recife.
 
-![Mani che lavorano le foglie nella bacinella per il bagno di erbe](../../../assets/photos/fulnio-04.jpg)
+![Mani che lavorano le foglie nella bacinella, in aldeia](../../../assets/photos/fulnio-04.jpg)
 
-I momenti spirituali — il bagno di erbe, la defumação, i cerchi di cura e di
-meditazione — sono facoltativi e li guida la comunità, non noi. Alcune
+I momenti spirituali — i cerchi di cura e di meditazione, le cerimonie della
+comunità — sono facoltativi e li guida la comunità, non noi. Alcune
 cerimonie non si fotografano: ve lo dico sul momento.
 
 ## Da sapere prima di partire

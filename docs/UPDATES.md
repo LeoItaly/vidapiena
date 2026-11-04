@@ -2,6 +2,17 @@
 
 > Newest first. One entry per working session.
 
+## 2026-11-04 — Fulni-ô: no more "herbal bath" / "medicinal plants" anywhere 🌿
+
+GetYourGuide rejected the Fulni-ô product ("Remove mention of drugs": gathering medicinal plants and
+herbal baths count as restricted activities). Leo decided to drop that wording on every channel, so the
+site now matches Bókun, Viator and GYG: day 2 is "body painting and the community's traditions", day 3
+"the forest, the sacred trees, a bath in the waterfall"; the spiritual-moments FAQ names only the
+healing/meditation circles and "the community's ceremonies". Touched: `src/i18n/{it,en}.ts` (tour
+longDesc + FAQ), the Fulni-ô blog pair (day list, photo alt, spiritual paragraph), `src/data/gallery-alt.ts`
+(photo 04 alt). Python edits had re-saved the files with CRLF, which made `verify-build` report the blog
+post as having no description — normalised back to LF (see `.gitattributes`). `npm run build` green.
+
 ## 2026-11-03 — Fifth tour: Imersão Fulni-ô (`/tour/imersao-fulni-o/`) 🌿
 
 Francesco's new 5-day / 4-night trip with the Fulni-ô indigenous people in Águas Belas (Pernambuco),

@@ -356,7 +356,7 @@ export const it = {
         kicker: 'Vidapiena Originals · 5 giorni',
         longDesc: [
           'A 300 chilometri da Recife, nell’agreste del Pernambuco, vive il popolo Fulni-ô: tredici popoli indigeni abitano lo Stato, loro sono quelli che hanno tenuto viva la lingua, lo Yaathe, insieme ai rituali e alle feste. La aldeia sta accanto alla cittadina di Águas Belas — banche, chiesa, negozi a due passi — e le case sono in muratura, ma i rituali si fanno nella foresta. Per cinque giorni si vive lì, in tenda, ospiti della comunità.',
-          'Si parte da Recife il sabato a mezzogiorno con un’auto noleggiata e si arriva in aldeia verso le cinque del pomeriggio: accoglienza del gruppo, montaggio delle tende, cena e un primo cerchio di presentazione. I giorni dopo seguono il ritmo della comunità: la mattina le pitture corporali con l’urucum, il jenipapo e il carvão, e il racconto di cosa significano; il trekking sulle montagne dove hanno vissuto gli antenati, la raccolta delle piante medicinali e il bagno nella cascata; un laboratorio per costruire il proprio oggetto sacro; i canti dei bambini e un cerchio di meditazione. Le sere sono partilhas: si parla di quello che si è vissuto. I momenti spirituali sono facoltativi e li guida la comunità, non noi.',
+          'Si parte da Recife il sabato a mezzogiorno con un’auto noleggiata e si arriva in aldeia verso le cinque del pomeriggio: accoglienza del gruppo, montaggio delle tende, cena e un primo cerchio di presentazione. I giorni dopo seguono il ritmo della comunità: la mattina le pitture corporali con l’urucum, il jenipapo e il carvão, e il racconto di cosa significano; il trekking sulle montagne dove hanno vissuto gli antenati, la passeggiata nella foresta e il bagno nella cascata; un laboratorio per costruire il proprio oggetto sacro; i canti dei bambini e un cerchio di meditazione. Le sere sono partilhas: si parla di quello che si è vissuto. I momenti spirituali sono facoltativi e li guida la comunità, non noi.',
           'Parto con te da Recife e resto con il gruppo fino al rientro: traduco, spiego, faccio da ponte tra l’Italia e un Brasile che quasi nessun turista italiano conosce. Massimo 10 persone, solo adulti. Quello che vedi non è una rappresentazione per turisti: è una cultura viva, e si entra in punta di piedi.',
         ],
         highlights: [
@@ -395,7 +395,7 @@ export const it = {
           },
           {
             q: 'I momenti spirituali sono obbligatori? Posso fare foto?',
-            a: 'No: bagno di erbe, defumação, cerchi di cura e di meditazione sono facoltativi e li guida la comunità, non noi. Alcune cerimonie non si fotografano: te lo dico sul momento. Per il resto, come sempre, niente foto alle persone senza chiedere prima.',
+            a: 'No: i cerchi di cura e di meditazione e gli altri momenti spirituali sono facoltativi e li guida la comunità, non noi. Alcune cerimonie non si fotografano: te lo dico sul momento. Per il resto, come sempre, niente foto alle persone senza chiedere prima.',
           },
           {
             q: 'Come prenoto e come funziona la cancellazione?',

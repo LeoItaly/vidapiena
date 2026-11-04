@@ -59,12 +59,11 @@ welcome it.
 - **Day 1 — Arrival.** Meet in Recife, the road to Águas Belas, welcome by the
   community, a circle of introductions, pitching the tents, dinner. Welcome kit
   (cup, cutlery, traditional items) and a handicraft display.
-- **Day 2 — The paintings.** After breakfast, a herbal bath and smoke
-  cleansing; then the body-painting ritual and the meaning of urucum, jenipapo
+- **Day 2 — The paintings.** After breakfast, the body-painting ritual and the meaning of urucum, jenipapo
   and charcoal. In the afternoon the community presents its traditions and
   objects; in the evening, a circle led by the community, optional.
-- **Day 3 — The mountain.** Trek to the ancestors' mountains, gathering
-  medicinal plants, the sacred trees, a bath in the waterfall. Afternoon: a
+- **Day 3 — The mountain.** Trek to the ancestors' mountains, the
+  forest, the sacred trees, a bath in the waterfall. Afternoon: a
   workshop to make your own sacred object. Evening: partilhas — sharing what
   the day was.
 - **Day 4 — The children and the circle.** Presentation and songs by the
@@ -73,10 +72,10 @@ welcome it.
 - **Day 5 — Return.** Breakfast, a last farewell circle, lunch and departure
   for Recife.
 
-![Hands working the leaves in a basin for the herbal bath](../../../assets/photos/fulnio-04.jpg)
+![Hands working leaves in a basin, in the village](../../../assets/photos/fulnio-04.jpg)
 
-The spiritual moments — the herbal bath, the smoke cleansing, the healing and
-meditation circles — are optional and led by the community, not by us. Some
+The spiritual moments — the healing and meditation circles, the community's
+ceremonies — are optional and led by the community, not by us. Some
 ceremonies cannot be photographed: I will tell you on the spot.
 
 ## Know before you go
