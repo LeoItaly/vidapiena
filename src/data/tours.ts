@@ -187,6 +187,7 @@ export const TOURS: Tour[] = [
         'https://www.viator.com/tours/Rio-de-Janeiro/Favela-Tour-Tavares-Bastos/d712-5667099P4',
       getyourguide:
         'https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-favela-tavares-bastos-tour-with-guide-t1358940/',
+      civitatis: 'https://www.civitatis.com/it/rio-de-janeiro/tour-favela-tavares-bastos/',
     },
   },
   {
