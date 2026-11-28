@@ -2,6 +2,15 @@
 
 > Newest first. One entry per working session.
 
+## 2026-11-28 — Tavares Bastos: Civitatis listing added to `otaLinks` 🔗
+
+Civitatis activity `224208` (*Tour di Tavares Bastos, la favela del FIFA Street*, Italian only) is live
+and connected to Bókun (`1243795`), so `src/data/tours.ts` → `tavares.otaLinks.civitatis` =
+`https://www.civitatis.com/it/rio-de-janeiro/tour-favela-tavares-bastos/`. `otaLinks` feeds only JSON-LD
+`sameAs` (home `JsonLd.astro` + `TourPage.astro`), so nothing visible changes. Commit `ffe10d1`, CI deploy
+green; verified live on `/`, `/tour/favela-tour-tavares-bastos/` and its `/en/` twin. Back-office record:
+`Context Knowledge/OTA-LINKS.md` (28 Nov banner).
+
 ## 2026-11-04 — Fulni-ô: no more "herbal bath" / "medicinal plants" anywhere 🌿
 
 GetYourGuide rejected the Fulni-ô product ("Remove mention of drugs": gathering medicinal plants and
