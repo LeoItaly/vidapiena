@@ -32,7 +32,8 @@
  * host (self-bundled, MIT) and the handful of messages below.
  */
 import iframeResize from 'iframe-resizer/js/iframeResizer.js';
-import { BOKUN_CHANNEL_UUID } from '../lib/bokun';
+import { BOKUN_CHANNEL_UUID, BOKUN_TRACKING_PARAM } from '../lib/bokun';
+import { partnerCode } from './partner-ref';
 
 const BOKUN_ORIGIN = 'https://widgets.bokun.io';
 
@@ -64,11 +65,16 @@ function hostUrl(): string {
   return url.toString();
 }
 
-/** A widget URL carrying this page's cart session (plus any extra params). */
+/** A widget URL carrying this page's cart session, the partner's tracking code
+ *  when the visitor came from a partner link (src/lib/partner-ref.ts), plus any
+ *  extra params. Every frame goes through here — rail, modal, /prenota stage,
+ *  checkout and receipt — so a partner's sale is credited whichever one books. */
 function widgetUrl(src: string, extra: Record<string, string> = {}): string {
   const url = new URL(src, BOKUN_ORIGIN);
   url.searchParams.set('bokunSessionId', SESSION_ID);
   url.searchParams.set('hostUrl', hostUrl());
+  const code = partnerCode();
+  if (code) url.searchParams.set(BOKUN_TRACKING_PARAM, code);
   for (const [key, value] of Object.entries(extra)) url.searchParams.set(key, value);
   return url.toString();
 }

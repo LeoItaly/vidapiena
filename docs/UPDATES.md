@@ -2,6 +2,69 @@
 
 > Newest first. One entry per working session.
 
+## 2026-12-10 — Partner Vidapiena: partner code + "Guadagna con Vidapiena" page 🤝
+
+Francesco chose **Pacchetto 3 "Partner Vidapiena"** (10/12). Two things on this site, built only from the
+partner proposal PDF (`Context Knowledge/Piano Partner + Meta Ads/`, local). Branch **`partner-vidapiena`**,
+**not pushed** — push/merge only with Leo's OK.
+
+**1. Partner code, remembered 60 days.** Any page opened with `?trackingCode=CODE` (or `?ref=CODE`) stores the
+code exactly as written (`[A-Za-z0-9-]{2,40}`, no re-casing; last link wins). The real codes are the ones
+Bókun generates for each partner (32 lowercase hex characters, not editable), so the site must never change
+them:
+- `src/lib/partner-ref.ts` — the rules (pure). `src/scripts/partner-ref.ts` — loaded by `Base.astro` on every
+  page, outside the motion gate: writes cookie `vp_ref` (60 days) and asks **`POST /api/ref`** to set the same
+  cookie from the server — Safari deletes script-written storage after 7 days without a visit, a `Set-Cookie`
+  is not under that cap. `/api/ref` is same-origin only (no cookie stuffing from other sites).
+- **Bókun:** `scripts/bokun.ts` → `widgetUrl()` adds the **whole** `trackingCode=CODE` to every frame it builds (tour rail,
+  modal, `/prenota` stage, checkout, receipt). Verified first in Bókun's own loader source: `Ff()` in
+  `BokunWidgets.<hash>.js` appends `trackingCode` (read from the page URL or its cookie) to every widget and
+  checkout URL — so this is the same thing the official loader does. Bókun's help pages were unreachable
+  (expired certificate) on 10/12.
+- **WhatsApp:** every `wa.me` link that has a prefilled `text` gets ` (ref: <first 8 characters of the code>)`
+  at the end (also the `data-bokun-wa` prefills the calendar modal copies) — 32 hex characters are too long
+  to sit in a chat, 8 are enough for Francesco to tell partners apart. A tag already there is replaced, never
+  doubled. **The format is fixed**: the WhatsApp bot (other session) accepts `(ref: [A-Za-z0-9-]{2,40})`
+  case-insensitively, which also covers a partner's own short wa.me code. Bare `wa.me` links (privacy page)
+  are left alone on purpose.
+
+**2. `/guadagna/` · `/en/guadagna/` — "Guadagna con Vidapiena / Earn with Vidapiena".** `PartnerPage.astro`,
+copy in `dict.partner`: who it's for, how it works (link + QR, 60 days, counts on WhatsApp too, Monday email,
+paid by the 10th), what you earn (example computed from `tours.ts`: Vidigal × 2 = R$660, 10% = R$66), the
+rules in short, and the application form. **No discount for partners' customers is mentioned anywhere**
+(Viator parity); the standard % is not decided yet, so the page only says "I set it for each partner".
+Footer: "Diventa partner / Become a partner" next to Privacy.
+- **Form → `POST /api/candidatura`** (on demand) → **Telegram Bot API** to Francesco. Nothing stored on the
+  site. Defences (Turnstile is off): same-origin, 8 KB cap, honeypot `sito` + minimum 3 s fill time (bots get
+  a silent "ok"), **`PARTNER_RL`** rate-limit binding (3 per IP /64 per minute, `namespace_id` 1002).
+  Message text is built by code, plain text (no parse_mode).
+- **Secrets (Leo, not set yet):** `PARTNER_TELEGRAM_TOKEN` + `PARTNER_TELEGRAM_CHATS` — see HOSTING.md.
+  Without them: **test mode** under `astro dev` (logs the message, the page says "modalità di prova");
+  "not active yet" error with the email fallback in production.
+- Phone `pattern` trap: browsers compile `pattern` with the `v` flag, where `(`, `)`, `-` inside a class
+  must be escaped — the first version was silently ignored (console error only).
+- Native radios/checkbox rendered as dark discs: the site is `color-scheme: dark` → the form sets `light`.
+
+**Privacy (`/privacy`, `UPDATED` → 2026-12-10):** the site no longer says "no cookies of its own" — it now
+describes the one `vp_ref` cookie; new section **`#partner` / `#partners`** (LGPD: data collected by the
+form, sent to Telegram and not stored, Bókun partner record, Pix/PayPal/Wise, art. 7 II and V, 6-month
+deletion of rejected applications — ⚠️ the 6 months is a proposal for Leo to confirm); providers list:
+Bókun partner records, Telegram applications.
+
+**Verified on the dev server (10/12)** with a fake Bókun-shaped code `0123456789abcdef0123456789abcdef`:
+`/?trackingCode=…` → cookie `vp_ref` = the full code + `/api/ref` 204; calendar modal iframe `src` carries
+the full 32-character code; every wa.me link on the home page and in the modal ends `(ref: 01234567)` (`%20`
+spaces, not `+`); `/en/prenota/?tour=rocinha` opened later with no param → stage iframe still carries the full
+code and the wa.me prefill ends `(ref: 01234567)`. Earlier run: `?ref=` on `/prenota` replaces the stored
+code (last link wins); invalid `?ref=a<b` ignored; `/api/ref` without Origin / from another origin → 403.
+Form (EN, test mode) → success panel + the Italian Telegram text in the log; server field errors shown
+inline; 4th submit in a minute → 429 "Troppi invii"; honeypot / too fast → silent ok. Mobile 375 px: no
+horizontal scroll. `SITE_ORIGIN=https://riovidapiena.com npm run build` (astro check + build + verify)
+green after the last change.
+
+**Not done here (Leo + main session):** the real attribution test — test partner on Bókun + a paid and
+refunded booking from a partner link — see `PIANO UNICO`, A2 / B2 / §8.
+
 ## 2026-11-28 — Tavares Bastos: Civitatis listing added to `otaLinks` 🔗
 
 Civitatis activity `224208` (*Tour di Tavares Bastos, la favela del FIFA Street*, Italian only) is live

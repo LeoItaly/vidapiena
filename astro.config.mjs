@@ -123,6 +123,16 @@ export default defineConfig({
       GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       /** `owner/name`. A variable, not a secret — it is in the page footer anyway. */
       GITHUB_REPO: envField.string({ context: 'server', access: 'public', optional: true }),
+      /**
+       * "Guadagna con Vidapiena" applications → Telegram (src/pages/api/candidatura.ts).
+       * The bot token (from @BotFather) and the numeric chat id(s) that receive
+       * each application, comma-separated (Francesco decides who joins). Both are
+       * secrets, not vars: wrangler.jsonc is in this PUBLIC repo and chat ids are
+       * personal. Unset = the form answers "not active yet" in production and runs
+       * in test mode (logs instead of sending) under `astro dev`.
+       */
+      PARTNER_TELEGRAM_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      PARTNER_TELEGRAM_CHATS: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 

@@ -8,6 +8,10 @@
  * WhatsApp link deliberately carries NO prefilled text: with ENTRY_GATE on, the
  * bot only opens chats that start with the site/Instagram prefill, so a data
  * request sent from this page reaches Francesco in person, not the assistant.
+ *
+ * 10 Dec 2026: the partner cookie (vp_ref) and the partner-application section
+ * were added — keep them in step with src/lib/partner-ref.ts and
+ * src/lib/partner-application.ts.
  */
 import Base from '../../layouts/Base.astro';
 import PageHero from './PageHero.astro';
@@ -24,7 +28,7 @@ const copy = dict.privacy;
 const path = 'privacy/';
 
 /** Bump together with the copy whenever what the page says changes. */
-const UPDATED = '2026-10-16';
+const UPDATED = '2026-12-10';
 const updatedText = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
   new Date(`${UPDATED}T00:00:00Z`),
 );

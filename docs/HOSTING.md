@@ -181,6 +181,31 @@ occasionally, or put a reminder in the calendar for a month before it lapses.
 
 To turn publishing back off: `npx wrangler secret delete GITHUB_TOKEN`.
 
+## Partner applications → Telegram (10 Dec 2026)
+
+The "Guadagna con Vidapiena" form (`/guadagna/`) posts to `/api/candidatura`, which sends each application
+to Telegram. Two Worker **secrets** (secrets, not vars: `wrangler.jsonc` is in this public repo and chat
+ids are personal):
+
+```bash
+npx wrangler secret put PARTNER_TELEGRAM_TOKEN
+```
+
+```bash
+npx wrangler secret put PARTNER_TELEGRAM_CHATS
+```
+
+- `PARTNER_TELEGRAM_TOKEN` — the token of the bot that sends the message (from @BotFather). The bot must be
+  one the recipients have already started, or Telegram refuses to write to them.
+- `PARTNER_TELEGRAM_CHATS` — the numeric chat id(s), comma-separated, e.g. Francesco's and Leo's.
+
+Until both are set the form answers "not active yet" (with the email address as fallback) in production,
+and runs in **test mode** under `npm run dev` (it logs the message instead of sending it). To test in
+production without disturbing Francesco, put only Leo's chat id first, send one application, then add his.
+
+The form is throttled by the `PARTNER_RL` rate-limit binding (3 per IP per minute), created on the first
+deploy from `wrangler.jsonc` like `LOGIN_RL`.
+
 ## Regenerating Cloudflare types
 
 `worker-configuration.d.ts` is generated and committed, because CI runs `astro check` and

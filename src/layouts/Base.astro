@@ -64,5 +64,7 @@ const dict = t(locale);
     <slot />
     <!-- Analytics slot — decision deferred (VISION.md): GA4 vs privacy-light. Keep empty. -->
     <script src="../scripts/main.ts"></script>
+    <!-- Partner code (?trackingCode / ?ref): outside the motion gate, every page. -->
+    <script src="../scripts/partner-ref.ts"></script>
   </body>
 </html>

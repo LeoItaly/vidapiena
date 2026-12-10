@@ -1,0 +1,569 @@
+---
+/**
+ * "Guadagna con Vidapiena" (/guadagna, /en/guadagna) — the partner programme
+ * page of Pacchetto 3, chosen by Francesco on 10 Dec 2026.
+ *
+ * Content rule (Leo): only what the partner proposal PDF says, told from the
+ * partner's side — how it works, what you earn, the rules in short, and the
+ * application form. Copy lives in dict.partner. Never mention discounts for
+ * the partner's customers (Viator rate parity).
+ *
+ * The form posts JSON to /api/candidatura (on demand, not prerendered), which
+ * sends the application to Francesco on Telegram. Native constraints below
+ * mirror the server's rules in src/lib/partner-application.ts, so the browser
+ * catches typos before a round trip; the server re-checks everything.
+ *
+ * The example figure is computed from tours.ts (Vidigal, 2 people, 10% as in
+ * the PDF), so it follows a price change instead of going stale.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Footer from '../Footer.astro';
+import { SITE } from '../../data/site';
+import { TOURS } from '../../data/tours';
+import { PAYOUTS } from '../../lib/partner-application';
+import { t, pagePath, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const copy = dict.partner;
+const path = 'guadagna/';
+
+/** The example rate written in the proposal PDF ("proposta standard"). */
+const EXAMPLE_PCT = 10;
+const vidigal = TOURS.find((tour) => tour.id === 'vidigal');
+if (!vidigal) throw new Error('PartnerPage: the Vidigal tour is missing from tours.ts');
+const exampleTotal = vidigal.priceBRL * 2;
+const exampleCommission = Math.round((exampleTotal * EXAMPLE_PCT) / 100);
+const brl = (n: number) => `R$${n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-US')}`;
+
+const privacyHref = `${pagePath(locale, 'privacy/')}#${copy.privacyAnchor}`;
+
+/**
+ * The text fields, in form order. Limits match src/lib/partner-application.ts.
+ * The phone pattern escapes every punctuation mark inside the class: browsers
+ * compile `pattern` with the `v` flag, where a bare parenthesis or dash in a
+ * class is a syntax error and the whole constraint is silently dropped.
+ */
+const textFields = [
+  { name: 'nome', type: 'text', autocomplete: 'name', min: 2, max: 80 },
+  { name: 'email', type: 'email', autocomplete: 'email', min: 6, max: 120 },
+  { name: 'telefono', type: 'tel', autocomplete: 'tel', min: 6, max: 30, pattern: String.raw`\+?[0-9 \(\)\.\-]{6,30}` },
+] as const;
+---
+
+<Base locale={locale} path={path} title={copy.metaTitle} description={copy.metaDescription}>
+  <PageHero kicker={copy.kicker} heading={copy.heading} sub={copy.sub} />
+
+  <main id="main">
+    <section class="bg-paper text-ink">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
+        {/* Who it is for */}
+        <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div>
+            <p class="eyebrow text-verde-scuro">{copy.whoEyebrow}</p>
+            <h2 class="font-display mt-2 text-2xl font-bold md:text-3xl">{copy.whoHeading}</h2>
+            <ul class="mt-6 flex flex-wrap gap-2.5">
+              {copy.who.map((item) => <li class="vp-chip">{item}</li>)}
+            </ul>
+          </div>
+          <a href="#candidati" class="btn btn-primary justify-self-start">{copy.cta}</a>
+        </div>
+
+        {/* How it works */}
+        <div class="mt-16 border-t border-ink/15 pt-10 md:mt-20">
+          <p class="eyebrow text-verde-scuro">{copy.howEyebrow}</p>
+          <h2 class="font-display mt-2 max-w-[28ch] text-2xl font-bold md:text-3xl">{copy.howHeading}</h2>
+          <ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              copy.steps.map((step, i) => (
+                <li class="vp-step">
+                  <span class="vp-step__n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3 class="font-display mt-4 text-lg font-bold">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-soft">{step.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        {/* What you earn */}
+        <div class="mt-16 grid gap-10 border-t border-ink/15 pt-10 md:mt-20 md:grid-cols-2 md:items-start">
+          <div>
+            <p class="eyebrow text-verde-scuro">{copy.earnEyebrow}</p>
+            <h2 class="font-display mt-2 text-2xl font-bold md:text-3xl">{copy.earnHeading}</h2>
+            <p class="mt-4 max-w-prose leading-relaxed text-ink-soft">{copy.earnLead}</p>
+            <ul class="mt-5 max-w-prose space-y-2.5">
+              {
+                copy.earnNotes.map((note) => (
+                  <li class="flex gap-3 leading-relaxed text-ink-soft">
+                    <span class="mt-[0.55em] block h-1.5 w-1.5 flex-none rounded-full bg-verde" aria-hidden="true" />
+                    {note}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <figure class="vp-example">
+            <figcaption class="eyebrow text-ouro">{copy.exampleLabel}</figcaption>
+            <dl class="mt-5 space-y-4">
+              <div class="flex items-baseline justify-between gap-4 border-b border-paper/15 pb-4">
+                <dt class="text-paper/80">{copy.exampleTour(dict.tours.items.vidigal.name)}</dt>
+                <dd class="font-display text-xl font-bold tabular-nums">{brl(exampleTotal)}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-paper/80">{copy.exampleRate(EXAMPLE_PCT)}</dt>
+                <dd class="text-right">
+                  <span class="font-display block text-4xl font-bold text-ouro tabular-nums md:text-5xl">
+                    {brl(exampleCommission)}
+                  </span>
+                  <span class="eyebrow text-paper/60">{copy.exampleYou}</span>
+                </dd>
+              </div>
+            </dl>
+          </figure>
+        </div>
+
+        {/* Rules in short */}
+        <div class="mt-16 border-t border-ink/15 pt-10 md:mt-20">
+          <p class="eyebrow text-verde-scuro">{copy.rulesEyebrow}</p>
+          <h2 class="font-display mt-2 text-2xl font-bold md:text-3xl">{copy.rulesHeading}</h2>
+          <ul class="mt-6 grid max-w-4xl gap-x-10 gap-y-3 md:grid-cols-2">
+            {
+              copy.rules.map((rule) => (
+                <li class="flex gap-3 leading-relaxed text-ink-soft">
+                  <span class="mt-[0.55em] block h-1.5 w-1.5 flex-none rounded-full bg-verde" aria-hidden="true" />
+                  {rule}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 max-w-prose text-sm text-ink/70">{copy.rulesNote}</p>
+        </div>
+      </div>
+    </section>
+
+    {/* Application form */}
+    <section id="candidati" class="scroll-mt-[var(--nav-h)] bg-paper-dim text-ink">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <p class="eyebrow text-verde-scuro">{copy.formEyebrow}</p>
+            <h2 class="font-display mt-2 text-2xl font-bold md:text-3xl">{copy.formHeading}</h2>
+            <p class="mt-4 max-w-prose leading-relaxed text-ink-soft">{copy.formLead}</p>
+          </div>
+
+          <div>
+            <noscript>
+              <p class="vp-form-note">
+                {copy.noscript}{' '}
+                <a href={`mailto:${SITE.email}`} class="break-all text-verde underline underline-offset-2">{SITE.email}</a>.
+              </p>
+            </noscript>
+
+            <form
+              class="vp-form"
+              data-partner-form
+              data-locale={locale}
+              action="/api/candidatura"
+              method="post"
+              hidden
+            >
+              {
+                textFields.map((f) => (
+                  <div class="vp-field">
+                    <label for={`pf-${f.name}`} class="vp-label">
+                      {copy.labels[f.name]}
+                    </label>
+                    <input
+                      id={`pf-${f.name}`}
+                      name={f.name}
+                      type={f.type}
+                      autocomplete={f.autocomplete}
+                      required
+                      minlength={f.min}
+                      maxlength={f.max}
+                      pattern={'pattern' in f ? f.pattern : undefined}
+                      inputmode={f.type === 'tel' ? 'tel' : undefined}
+                      aria-describedby={f.name === 'telefono' ? 'pf-telefono-hint pf-telefono-err' : `pf-${f.name}-err`}
+                      class="vp-input"
+                    />
+                    {f.name === 'telefono' && (
+                      <p id="pf-telefono-hint" class="vp-hint">
+                        {copy.phoneHint}
+                      </p>
+                    )}
+                    <p id={`pf-${f.name}-err`} class="vp-error" data-error-for={f.name} hidden>
+                      {copy.fieldErrors[f.name]}
+                    </p>
+                  </div>
+                ))
+              }
+
+              <div class="vp-field sm:col-span-2">
+                <label for="pf-attivita" class="vp-label">{copy.labels.attivita}</label>
+                <textarea
+                  id="pf-attivita"
+                  name="attivita"
+                  rows="4"
+                  required
+                  minlength="10"
+                  maxlength="800"
+                  placeholder={copy.placeholders.attivita}
+                  aria-describedby="pf-attivita-err"
+                  class="vp-input"></textarea>
+                <p id="pf-attivita-err" class="vp-error" data-error-for="attivita" hidden>
+                  {copy.fieldErrors.attivita}
+                </p>
+              </div>
+
+              <div class="vp-field">
+                <label for="pf-zona" class="vp-label">{copy.labels.zona}</label>
+                <input
+                  id="pf-zona"
+                  name="zona"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  placeholder={copy.placeholders.zona}
+                  aria-describedby="pf-zona-err"
+                  class="vp-input"
+                />
+                <p id="pf-zona-err" class="vp-error" data-error-for="zona" hidden>{copy.fieldErrors.zona}</p>
+              </div>
+
+              <fieldset class="vp-field" aria-describedby="pf-pagamento-err">
+                <legend class="vp-label">{copy.labels.pagamento}</legend>
+                <div class="mt-1 flex flex-wrap gap-2.5">
+                  {
+                    PAYOUTS.map((p) => (
+                      <label class="vp-choice">
+                        <input type="radio" name="pagamento" value={p} required />
+                        <span>{copy.payouts[p]}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+                <p id="pf-pagamento-err" class="vp-error" data-error-for="pagamento" hidden>
+                  {copy.fieldErrors.pagamento}
+                </p>
+              </fieldset>
+
+              {/* Honeypot: off-screen, out of the tab order and hidden from
+                  assistive tech. People never fill it; form-filling bots do. */}
+              <div class="vp-hp" aria-hidden="true">
+                <label>
+                  {copy.honeypot}
+                  <input type="text" name="sito" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+
+              <div class="vp-field sm:col-span-2">
+                <label class="vp-consent">
+                  <input type="checkbox" name="privacy" required aria-describedby="pf-privacy-err" />
+                  <span>
+                    {copy.privacyBefore}<a href={privacyHref} class="text-verde underline underline-offset-2" target="_blank" rel="noopener">{copy.privacyLink}</a>{copy.privacyAfter}
+                  </span>
+                </label>
+                <p id="pf-privacy-err" class="vp-error" data-error-for="privacy" hidden>
+                  {copy.fieldErrors.privacy}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+                <button type="submit" class="btn btn-primary" data-submit>
+                  <span data-submit-label>{copy.submit}</span>
+                </button>
+                <span class="text-sm text-ink/70" data-sending hidden>{copy.sending}</span>
+              </div>
+
+              <div class="sm:col-span-2" role="alert" aria-live="assertive">
+                <p class="vp-form-error" data-form-error="campi" hidden>{copy.errorFields}</p>
+                <p class="vp-form-error" data-form-error="troppi" hidden>{copy.errorTooMany}</p>
+                <p class="vp-form-error" data-form-error="generico" hidden>
+                  {copy.errorGeneric}{' '}
+                  <a href={`mailto:${SITE.email}`} class="break-all underline underline-offset-2">{SITE.email}</a>.
+                </p>
+              </div>
+            </form>
+
+            <div class="vp-form-done" data-partner-done tabindex="-1" hidden>
+              <p class="font-display text-xl font-bold">{copy.success}</p>
+              <p class="mt-2 text-sm text-ink/70" data-partner-test hidden>{copy.successTest}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} path={path} />
+</Base>
+
+<style>
+  .vp-chip {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.9rem;
+    background: color-mix(in srgb, var(--color-paper-dim) 60%, transparent);
+  }
+  .vp-step {
+    border-top: 2px solid var(--color-ink);
+    padding-top: 1.25rem;
+  }
+  .vp-step__n {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    background: var(--color-ouro);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .vp-example {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+  }
+  @media (min-width: 48rem) {
+    .vp-example {
+      padding: 2.25rem;
+    }
+  }
+
+  /* --- form ------------------------------------------------------------- */
+  /* The site is color-scheme: dark (ink body); this form sits on paper, so the
+     native radios/checkbox would otherwise render as dark filled discs. */
+  .vp-form {
+    color-scheme: light;
+  }
+  /* display only when not [hidden]: the form stays hidden until its script runs. */
+  .vp-form:not([hidden]) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .vp-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .vp-field {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .vp-label {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .vp-input {
+    display: block;
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    /* 16px+: iOS Safari zooms the page into any smaller input on focus. */
+    font-size: max(1rem, 16px);
+    line-height: 1.4;
+  }
+  .vp-input::placeholder {
+    color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+  .vp-input:focus-visible {
+    border-color: var(--color-ink);
+  }
+  .vp-input[aria-invalid='true'] {
+    border-color: var(--color-rosso);
+  }
+  textarea.vp-input {
+    resize: vertical;
+    min-height: 7rem;
+  }
+  .vp-hint {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-ink) 65%, transparent);
+  }
+  .vp-error {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--color-rosso);
+  }
+  .vp-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    background: var(--color-paper);
+    cursor: pointer;
+  }
+  .vp-choice:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--color-ouro);
+  }
+  .vp-choice input,
+  .vp-consent input {
+    accent-color: var(--color-verde);
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .vp-consent {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .vp-consent input {
+    margin-top: 0.2rem;
+    flex: none;
+  }
+  .vp-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .vp-form-error {
+    border-left: 3px solid var(--color-rosso);
+    padding: 0.5rem 0 0.5rem 0.85rem;
+    color: var(--color-ink);
+  }
+  .vp-form-done,
+  .vp-form-note {
+    border-left: 3px solid var(--color-verde);
+    padding: 0.75rem 0 0.75rem 1rem;
+  }
+</style>
+
+<script>
+  /**
+   * Sends the application as JSON and shows the result in place. `ms` is how
+   * long the page has been open — the server drops anything faster than a
+   * person (see MIN_FILL_MS). The form is hidden until this runs, so a visitor
+   * without JavaScript sees the email fallback instead of a dead form.
+   */
+  type ErrorCode = 'campi' | 'troppi' | 'generico';
+
+  function initPartnerForm(): void {
+    const form = document.querySelector<HTMLFormElement>('[data-partner-form]');
+    const done = document.querySelector<HTMLElement>('[data-partner-done]');
+    if (!form || !done) return;
+    form.hidden = false;
+
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const sending = form.querySelector<HTMLElement>('[data-sending]');
+
+    const showFormError = (code: ErrorCode | null): void => {
+      for (const el of form.querySelectorAll<HTMLElement>('[data-form-error]')) {
+        el.hidden = el.dataset.formError !== code;
+      }
+    };
+
+    const markFields = (fields: string[]): void => {
+      for (const el of form.querySelectorAll<HTMLElement>('[data-error-for]')) {
+        const name = el.dataset.errorFor ?? '';
+        const bad = fields.includes(name);
+        el.hidden = !bad;
+        for (const input of form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`)) {
+          if (bad) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        }
+      }
+      const first = fields[0] && form.querySelector<HTMLElement>(`[name="${fields[0]}"]`);
+      if (first) first.focus();
+    };
+
+    const busy = (on: boolean): void => {
+      if (submit) submit.disabled = on;
+      if (sending) sending.hidden = !on;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      showFormError(null);
+      markFields([]);
+
+      const data = new FormData(form);
+      const value = (name: string): string => {
+        const v = data.get(name);
+        return typeof v === 'string' ? v : '';
+      };
+      const body = {
+        nome: value('nome'),
+        email: value('email'),
+        telefono: value('telefono'),
+        attivita: value('attivita'),
+        zona: value('zona'),
+        pagamento: value('pagamento'),
+        privacy: data.get('privacy') !== null,
+        sito: value('sito'),
+        lingua: form.dataset.locale === 'en' ? 'en' : 'it',
+        ms: Math.round(performance.now()),
+      };
+
+      busy(true);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+          credentials: 'same-origin',
+        });
+        const reply = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          test?: boolean;
+          error?: string;
+          fields?: string[];
+        };
+        if (res.ok && reply.ok) {
+          form.hidden = true;
+          done.hidden = false;
+          const testNote = done.querySelector<HTMLElement>('[data-partner-test]');
+          if (testNote) testNote.hidden = !reply.test;
+          done.focus();
+          return;
+        }
+        if (reply.error === 'campi' && Array.isArray(reply.fields)) {
+          showFormError('campi');
+          markFields(reply.fields);
+        } else if (reply.error === 'troppi') {
+          showFormError('troppi');
+        } else {
+          showFormError('generico');
+        }
+      } catch {
+        showFormError('generico');
+      } finally {
+        busy(false);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPartnerForm, { once: true });
+  } else {
+    initPartnerForm();
+  }
+</script>

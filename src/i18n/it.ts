@@ -597,6 +597,115 @@ export const it = {
      istruzioni per la cancellazione. Ogni durata e ogni fornitore è verificato
      sul codice di whatsapp-bot/ e telegram-assistant/ (cartella madre, locale):
      se il bot cambia, va aggiornata anche questa pagina (e la data). */
+  /* Pagina "Guadagna con Vidapiena" (/guadagna, Pacchetto 3 scelto da Francesco il
+     10/12/2026). OGNI fatto viene dal PDF della proposta partner, riscritto dal punto
+     di vista del partner: niente di più. Mai nominare sconti per i clienti dei
+     partner (parità Viator): il cliente paga il prezzo di sempre. La percentuale
+     standard non è ancora decisa da Francesco → la pagina dice solo "la fisso io" e
+     usa il 10% come esempio, come il PDF. */
+  partner: {
+    metaTitle: 'Guadagna con Vidapiena — diventa partner a Rio | Vidapiena',
+    metaDescription:
+      'Lavori con i turisti a Rio? Consiglia i tour di Vidapiena con il tuo link e il tuo QR personali e guadagni una commissione su ogni tour svolto. Come funziona, quanto si guadagna, le regole e il modulo per candidarti.',
+    kicker: 'Partner Vidapiena',
+    heading: 'Guadagna con Vidapiena.',
+    sub: 'Vedi turisti ogni giorno? Consiglia i miei tour con il tuo link personale: su ogni tour che fanno davvero guadagni una commissione. Loro pagano il prezzo di sempre.',
+    cta: 'Candidati',
+    whoEyebrow: 'Per chi è',
+    whoHeading: 'Per chi vede turisti ogni giorno.',
+    who: [
+      'Ostelli e pousadas',
+      'Host di case vacanza',
+      'Concierge',
+      'Altre attività: surf, trekking, transfer',
+      'Creator di viaggio',
+      'Ex clienti entusiasti',
+    ],
+    howEyebrow: 'Come funziona',
+    howHeading: 'Tu condividi il link, la vendita va a tuo nome.',
+    steps: [
+      {
+        title: 'Link e QR personali',
+        text: 'Ti preparo un link e un QR solo tuoi. Il QR puoi metterlo sul bancone dell’ostello o nella guida della casa che affitti.',
+      },
+      {
+        title: 'Il turista prenota',
+        text: 'Sul sito, che si ricorda del tuo link per 60 giorni: vale anche se prenota giorni dopo. Oppure su WhatsApp: il tuo codice è già nel primo messaggio e la prenotazione viene segnata a tuo nome.',
+      },
+      {
+        title: 'La vendita va a tuo nome',
+        text: 'Il sistema di prenotazione la segna a te e calcola la commissione. Ogni lunedì ricevi per email le tue vendite e la commissione maturata.',
+      },
+      {
+        title: 'Ogni mese, il pagamento',
+        text: 'Entro il 10 del mese ti pago le commissioni dei tour svolti il mese prima, con Pix, PayPal o Wise.',
+      },
+    ],
+    earnEyebrow: 'Quanto guadagni',
+    earnHeading: 'Una percentuale su ogni tour svolto.',
+    earnLead: 'La percentuale la fisso io per ogni partner, quando entri nel programma. Iscriversi è gratis.',
+    exampleLabel: 'Un esempio',
+    exampleTour: (name: string) => `${name}, 2 persone`,
+    exampleRate: (pct: number) => `Commissione del ${pct}%`,
+    exampleYou: 'per te',
+    earnNotes: [
+      'Guadagni solo sui tour svolti: se il cliente cancella o non si presenta, niente commissione.',
+      'Se preferisci, la tua commissione può andare a un progetto sociale della comunità.',
+    ],
+    rulesEyebrow: 'Le regole',
+    rulesHeading: 'Le regole, in breve.',
+    rules: [
+      'Un solo livello: guadagni solo vendendo tour, mai portando altri partner. L’iscrizione è gratis.',
+      'Niente commissione se prenoti per te.',
+      'Solo tour svolti: per questo si paga il mese dopo, quando cancellazioni e rimborsi sono chiusi.',
+      'Pagamento una volta al mese, entro il 10, con Pix, PayPal o Wise. Sotto i R$50 la commissione passa al mese dopo.',
+      'Vietati: spam, promesse false, recensioni dei miei tour scritte da te e pubblicità a pagamento sul nome Vidapiena.',
+      'Posso chiudere la collaborazione in qualsiasi momento.',
+    ],
+    rulesNote: 'Quando entri ricevi il regolamento completo, in italiano, portoghese o inglese.',
+    formEyebrow: 'Candidatura',
+    formHeading: 'Candidati come partner.',
+    formLead:
+      'Leggo io ogni candidatura e decido chi entra. Se va bene, ti scrivo con il tuo link, il tuo QR e le regole.',
+    labels: {
+      nome: 'Nome e cognome',
+      email: 'Email',
+      telefono: 'Telefono (WhatsApp)',
+      attivita: 'Cosa fai e dove incontri i turisti',
+      zona: 'Zona di Rio',
+      pagamento: 'Come vuoi essere pagato',
+    },
+    placeholders: {
+      attivita:
+        'Es. gestisco un ostello a Botafogo, affitto un appartamento a Copacabana, porto i turisti a fare surf…',
+      zona: 'Es. Copacabana, Santa Teresa',
+    },
+    phoneHint: 'Con il prefisso internazionale.',
+    payouts: { pix: 'Pix', paypal: 'PayPal', wise: 'Wise' },
+    privacyBefore: 'Ho letto l’',
+    privacyLink: 'informativa privacy',
+    privacyAfter: ' e accetto che questi dati siano usati per valutare la candidatura e ricontattarmi.',
+    privacyAnchor: 'partner',
+    honeypot: 'Lascia vuoto questo campo',
+    submit: 'Invia la candidatura',
+    sending: 'Invio in corso…',
+    success: 'Grazie! La tua candidatura è arrivata: ti scrivo io.',
+    successTest: 'Modalità di prova: il messaggio non è stato mandato su Telegram.',
+    errorFields: 'Controlla i campi segnati.',
+    errorTooMany: 'Troppi invii in poco tempo. Riprova tra un minuto.',
+    errorGeneric: 'Non sono riuscito a inviare la candidatura. Riprova più tardi, oppure scrivimi a',
+    fieldErrors: {
+      nome: 'Scrivi il tuo nome.',
+      email: 'Scrivi un indirizzo email valido.',
+      telefono: 'Scrivi un numero di telefono valido, con il prefisso.',
+      attivita: 'Raccontami in qualche parola cosa fai (almeno 10 caratteri).',
+      zona: 'Scrivi la tua zona di Rio.',
+      pagamento: 'Scegli come vuoi essere pagato.',
+      privacy: 'Per inviare la candidatura serve il tuo consenso.',
+    },
+    noscript: 'Per inviare la candidatura serve JavaScript. In alternativa scrivimi a',
+  },
+
   privacy: {
     metaTitle: 'Privacy — come tratto i tuoi dati | Vidapiena',
     metaDescription:
@@ -622,7 +731,8 @@ export const it = {
         id: 'sito',
         heading: 'Quando visiti il sito',
         body: [
-          'Il sito non usa cookie propri, non ha strumenti di statistica, pubblicità o pixel di tracciamento. Anche i caratteri tipografici sono ospitati qui, non su servizi esterni.',
+          'Il sito non ha strumenti di statistica, pubblicità o pixel di tracciamento. Anche i caratteri tipografici sono ospitati qui, non su servizi esterni.',
+          'Usa un solo cookie proprio, e solo se arrivi dal link di un partner Vidapiena (un indirizzo con ?trackingCode= o ?ref=): si chiama vp_ref, contiene soltanto il codice del partner e dura 60 giorni, così, se prenoti, la prenotazione viene contata a lui. Lo stesso codice passa al calendario di Bókun e, abbreviato, compare in fondo al messaggio WhatsApp già pronto. Non dice niente su di te e il prezzo non cambia. Il partner riceve da Bókun il riepilogo delle vendite che ha portato e della sua commissione.',
           'Il sito è ospitato da Cloudflare, che per farlo funzionare e proteggerlo dagli attacchi tratta dati tecnici come l’indirizzo IP e il tipo di browser.',
           'Le pagine con il calendario caricano il calendario di Bókun, il mio sistema di prenotazione: lì dentro Bókun può usare i propri cookie tecnici, per esempio per ricordare il carrello.',
           'I pulsanti di WhatsApp, Instagram e TikTok portano fuori dal sito: da lì valgono le regole di quei servizi.',
@@ -703,6 +813,23 @@ export const it = {
         ],
       },
       {
+        id: 'partner',
+        heading: 'Se ti candidi come partner',
+        body: [
+          'Con il modulo della pagina «Guadagna con Vidapiena» raccolgo nome, email, telefono, cosa fai e dove incontri i turisti, la tua zona di Rio e come preferisci essere pagato. Li uso per valutare la candidatura e per ricontattarti.',
+          'Il sito non salva la candidatura: la manda come messaggio su Telegram a me e al consulente tecnico che gestisce il sito per conto mio. Per fermare gli invii automatici, per un minuto il sito conta le candidature che arrivano dallo stesso indirizzo IP.',
+          'Se entri nel programma:',
+        ],
+        items: [
+          'creo la tua scheda partner su Bókun con nome, email, l’eventuale numero identificativo (per esempio il CPF) e la tua percentuale: serve a contare le tue vendite e a mandarti ogni lunedì il riepilogo per email;',
+          'per pagarti le commissioni uso la chiave Pix o l’account PayPal o Wise che mi dai: per quei pagamenti valgono anche le regole di quei servizi.',
+        ],
+        after: [
+          'Lo faccio per preparare e gestire la collaborazione che mi chiedi e, per i pagamenti, per rispettare gli obblighi fiscali (LGPD, art. 7, II e V).',
+          'Se la candidatura non va avanti, cancello il messaggio entro 6 mesi. Se sei partner, tengo i tuoi dati finché collaboriamo e, dopo, solo quello che la legge fiscale mi obbliga a conservare sulle commissioni pagate. I tuoi diritti e come chiedere la cancellazione sono qui sotto.',
+        ],
+      },
+      {
         id: 'fornitori',
         heading: 'I fornitori che uso',
         body: ['Ognuno tratta i dati solo per il servizio che mi dà:'],
@@ -710,10 +837,10 @@ export const it = {
           'Meta (WhatsApp): consegna i messaggi tra te e me;',
           'Cloudflare: ospita il sito e l’assistente, ne salva la memoria breve, trascrive i vocali e mi inoltra gli avvisi delle email;',
           'Anthropic (Claude): scrive le risposte dell’assistente e legge le foto;',
-          'Bókun: prenotazioni, calendario ed email di conferma;',
+          'Bókun: prenotazioni, calendario, email di conferma e schede dei partner;',
           'PayPal: pagamenti e rimborsi;',
           'Microsoft (Outlook): la casella email di Vidapiena;',
-          'Telegram: gli avvisi che ricevo.',
+          'Telegram: gli avvisi che ricevo e le candidature dei partner.',
         ],
         after: [
           'Alcuni di questi fornitori trattano i dati fuori dal Brasile e dall’Unione Europea, per esempio negli Stati Uniti. Non vendo i tuoi dati e non li cedo a nessuno per la pubblicità.',
@@ -770,5 +897,6 @@ export const it = {
     line: 'Vidapiena — Francesco, guida italiana a Rio de Janeiro.',
     langNames: { it: 'Italiano', en: 'English' },
     privacy: 'Privacy',
+    partner: 'Diventa partner',
   },
 };

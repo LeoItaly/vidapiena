@@ -38,6 +38,16 @@
  * only while the Bókun product carries the same BRL price the site was priced
  * from. If a product's BRL price drifts, the calendar and the panel beside it
  * will quote different euro figures.
+ *
+ * ## trackingCode — partner sales (10/12/2026)
+ *
+ * Bókun's "Referral tracking" credits a booking to a partner when the widget URL
+ * carries `trackingCode=<code>`: its own loader appends that parameter to every
+ * widget and checkout URL it builds (read off BokunWidgetsLoader's source,
+ * 10/12/2026). The pages are prerendered and the code belongs to the visitor, so
+ * it cannot be baked in here at build time: src/scripts/bokun.ts adds it when a
+ * frame is mounted (widgetUrl), from the code src/scripts/partner-ref.ts
+ * remembered. bokunCalendarSrc() stays visitor-neutral on purpose.
  */
 import type { Locale } from '../i18n';
 import type { Tour } from '../data/tours';
@@ -51,6 +61,9 @@ export const BOKUN_CHANNEL_UUID = 'd72739bc-dacd-4937-ba51-5d79fbfce9cb';
  *  the conversion instead (client decision: favour Francesco). The calendar note
  *  in i18n tells the visitor the payment is in reais. */
 const BOKUN_CURRENCY = 'BRL';
+
+/** Query parameter Bókun reads the partner's tracking code from. */
+export const BOKUN_TRACKING_PARAM = 'trackingCode';
 
 /** Availability calendar for one experience, in the page's language and currency. */
 export function bokunCalendarSrc(bokunId: number, locale: Locale): string {

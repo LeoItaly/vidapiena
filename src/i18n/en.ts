@@ -569,6 +569,112 @@ export const en: typeof it = {
     seaLevel: 'sea level',
   },
 
+  /* "Earn with Vidapiena" page (/en/guadagna). Every fact comes from the partner
+     proposal PDF, from the partner's point of view — see the note in it.ts. Never
+     mention discounts for partners' customers (Viator rate parity). */
+  partner: {
+    metaTitle: 'Earn with Vidapiena — become a partner in Rio | Vidapiena',
+    metaDescription:
+      'Do you work with tourists in Rio? Recommend Vidapiena’s tours with your own link and QR code and earn a commission on every tour that takes place. How it works, what you earn, the rules and the form to apply.',
+    kicker: 'Vidapiena partners',
+    heading: 'Earn with Vidapiena.',
+    sub: 'Do you see tourists every day? Recommend my tours with your personal link: you earn a commission on every tour they actually take. They pay the usual price.',
+    cta: 'Apply',
+    whoEyebrow: 'Who it’s for',
+    whoHeading: 'For people who meet tourists every day.',
+    who: [
+      'Hostels and pousadas',
+      'Holiday-rental hosts',
+      'Concierges',
+      'Other activities: surfing, hiking, transfers',
+      'Travel creators',
+      'Happy former guests',
+    ],
+    howEyebrow: 'How it works',
+    howHeading: 'You share the link, the sale goes to your name.',
+    steps: [
+      {
+        title: 'Your own link and QR code',
+        text: 'I make you a link and a QR code that are yours alone. The QR code can sit on the hostel counter or in the house guide of the flat you rent out.',
+      },
+      {
+        title: 'The tourist books',
+        text: 'On the website, which remembers your link for 60 days, so it counts even if they book days later. Or on WhatsApp: your code is already in the first message and the booking is recorded under your name.',
+      },
+      {
+        title: 'The sale goes to your name',
+        text: 'The booking system credits it to you and works out the commission. Every Monday you get an email with your sales and the commission you have earned.',
+      },
+      {
+        title: 'Paid every month',
+        text: 'By the 10th of each month I pay you the commission on the tours that took place the month before, by Pix, PayPal or Wise.',
+      },
+    ],
+    earnEyebrow: 'What you earn',
+    earnHeading: 'A percentage of every tour that takes place.',
+    earnLead: 'I set the percentage for each partner when you join the programme. Joining is free.',
+    exampleLabel: 'An example',
+    exampleTour: (name: string) => `${name}, 2 people`,
+    exampleRate: (pct: number) => `${pct}% commission`,
+    exampleYou: 'for you',
+    earnNotes: [
+      'You only earn on tours that take place: if the guest cancels or doesn’t show up, there is no commission.',
+      'If you prefer, your commission can go to a social project in the community.',
+    ],
+    rulesEyebrow: 'The rules',
+    rulesHeading: 'The rules, in short.',
+    rules: [
+      'One level only: you earn by selling tours, never by bringing in other partners. Joining is free.',
+      'No commission if you book for yourself.',
+      'Only tours that take place: that is why payment comes the month after, once cancellations and refunds are settled.',
+      'Paid once a month, by the 10th, by Pix, PayPal or Wise. Below R$50 the commission rolls over to the next month.',
+      'Not allowed: spam, false promises, reviews of my tours written by you, and paid advertising on the Vidapiena name.',
+      'I can end the partnership at any time.',
+    ],
+    rulesNote: 'When you join you get the full rules, in Italian, Portuguese or English.',
+    formEyebrow: 'Application',
+    formHeading: 'Apply to become a partner.',
+    formLead:
+      'I read every application myself and decide who joins. If it’s a fit, I’ll message you with your link, your QR code and the rules.',
+    labels: {
+      nome: 'Full name',
+      email: 'Email',
+      telefono: 'Phone (WhatsApp)',
+      attivita: 'What you do and where you meet tourists',
+      zona: 'Area of Rio',
+      pagamento: 'How you want to be paid',
+    },
+    placeholders: {
+      attivita:
+        'E.g. I run a hostel in Botafogo, I rent out a flat in Copacabana, I take tourists surfing…',
+      zona: 'E.g. Copacabana, Santa Teresa',
+    },
+    phoneHint: 'With the international code.',
+    payouts: { pix: 'Pix', paypal: 'PayPal', wise: 'Wise' },
+    privacyBefore: 'I have read the ',
+    privacyLink: 'privacy policy',
+    privacyAfter: ' and agree that this data is used to assess my application and contact me.',
+    privacyAnchor: 'partners',
+    honeypot: 'Leave this field empty',
+    submit: 'Send my application',
+    sending: 'Sending…',
+    success: 'Thank you! Your application has arrived: I’ll get back to you.',
+    successTest: 'Test mode: the message was not sent to Telegram.',
+    errorFields: 'Please check the highlighted fields.',
+    errorTooMany: 'Too many attempts in a short time. Please try again in a minute.',
+    errorGeneric: 'I couldn’t send your application. Please try again later, or email me at',
+    fieldErrors: {
+      nome: 'Please write your name.',
+      email: 'Please write a valid email address.',
+      telefono: 'Please write a valid phone number, with the country code.',
+      attivita: 'Tell me in a few words what you do (at least 10 characters).',
+      zona: 'Please write your area of Rio.',
+      pagamento: 'Please choose how you want to be paid.',
+      privacy: 'Your consent is needed to send the application.',
+    },
+    noscript: 'Sending the application needs JavaScript. Otherwise, email me at',
+  },
+
   privacy: {
     metaTitle: 'Privacy policy — how I handle your data | Vidapiena',
     metaDescription:
@@ -594,7 +700,8 @@ export const en: typeof it = {
         id: 'website',
         heading: 'When you visit the website',
         body: [
-          'The website sets no cookies of its own and has no analytics, advertising or tracking pixels. Even the fonts are hosted here, not on outside services.',
+          'The website has no analytics, advertising or tracking pixels. Even the fonts are hosted here, not on outside services.',
+          'It sets a single cookie of its own, and only if you arrive through a Vidapiena partner’s link (an address with ?trackingCode= or ?ref=): it is called vp_ref, holds nothing but the partner’s code and lasts 60 days, so that if you book, the booking is credited to them. The same code goes to the Bókun calendar and, shortened, appears at the end of the ready-made WhatsApp message. It says nothing about you and the price does not change. The partner gets from Bókun a summary of the sales they brought and of their commission.',
           'The website is hosted by Cloudflare, which processes technical data such as your IP address and browser type to run it and protect it from attacks.',
           'Pages with the calendar load the calendar of Bókun, my booking system: inside it, Bókun may use its own technical cookies, for example to remember your cart.',
           'The WhatsApp, Instagram and TikTok buttons take you off this website: from there, those services’ rules apply.',
@@ -675,6 +782,23 @@ export const en: typeof it = {
         ],
       },
       {
+        id: 'partners',
+        heading: 'If you apply to become a partner',
+        body: [
+          'With the form on the “Earn with Vidapiena” page I collect your name, email, phone, what you do and where you meet tourists, your area of Rio and how you would like to be paid. I use them to assess your application and to contact you.',
+          'The website does not store the application: it sends it as a Telegram message to me and to the technical consultant who runs the website on my behalf. To stop automated submissions, for one minute the website counts the applications coming from the same IP address.',
+          'If you join the programme:',
+        ],
+        items: [
+          'I create your partner record on Bókun with your name, email, any identification number (for example your CPF) and your percentage: it is used to count your sales and to email you a summary every Monday;',
+          'to pay your commission I use the Pix key or the PayPal or Wise account you give me: those services’ own rules also apply to those payments.',
+        ],
+        after: [
+          'I do this to prepare and run the partnership you ask for and, for payments, to meet my tax obligations (LGPD, art. 7, II and V).',
+          'If the application does not go ahead, I delete the message within 6 months. If you are a partner, I keep your data while we work together and, afterwards, only what tax law requires me to keep about the commissions paid. Your rights and how to ask for deletion are below.',
+        ],
+      },
+      {
         id: 'providers',
         heading: 'The providers I use',
         body: ['Each one processes data only for the service it gives me:'],
@@ -682,10 +806,10 @@ export const en: typeof it = {
           'Meta (WhatsApp): delivers the messages between you and me;',
           'Cloudflare: hosts the website and the assistant, stores its short memory, transcribes voice messages and forwards me the email alerts;',
           'Anthropic (Claude): writes the assistant’s replies and reads photos;',
-          'Bókun: bookings, calendar and confirmation emails;',
+          'Bókun: bookings, calendar, confirmation emails and partner records;',
           'PayPal: payments and refunds;',
           'Microsoft (Outlook): the Vidapiena mailbox;',
-          'Telegram: the alerts I receive.',
+          'Telegram: the alerts I receive and partner applications.',
         ],
         after: [
           'Some of these providers process data outside Brazil and the European Union, for example in the United States. I don’t sell your data and I don’t give it to anyone for advertising.',
@@ -740,5 +864,6 @@ export const en: typeof it = {
     line: 'Vidapiena — Francesco, Italian tour guide in Rio de Janeiro.',
     langNames: { it: 'Italiano', en: 'English' },
     privacy: 'Privacy',
+    partner: 'Become a partner',
   },
 };
