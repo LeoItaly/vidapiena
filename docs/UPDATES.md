@@ -5,8 +5,13 @@
 ## 2026-12-10 — Partner Vidapiena: partner code + "Guadagna con Vidapiena" page 🤝
 
 Francesco chose **Pacchetto 3 "Partner Vidapiena"** (10/12). Two things on this site, built only from the
-partner proposal PDF (`Context Knowledge/Piano Partner + Meta Ads/`, local). Branch **`partner-vidapiena`**,
-**not pushed** — push/merge only with Leo's OK.
+partner proposal PDF (`Context Knowledge/Piano Partner + Meta Ads/`, local). Built on branch
+`partner-vidapiena`; **live since 10/12** — fast-forwarded to `main` with Leo's OK (commit `5175e29`), CI deploy
+green. Checked live: `/guadagna/` and `/en/guadagna/` 200 with their titles, footer link, privacy mentions
+`vp_ref`, the `partner-ref` chunk is served; `POST /api/ref` same-origin → 204 + `Set-Cookie … Secure`,
+no/other Origin → 403, bad code → 400; `/api/candidatura` without Origin → 403, empty body → 400 with all
+seven fields, valid body → **503 `non-attivo`** (secrets not set yet: expected). The real attribution test
+(plan B2) has not been done.
 
 **1. Partner code, remembered 60 days.** Any page opened with `?trackingCode=CODE` (or `?ref=CODE`) stores the
 code exactly as written (`[A-Za-z0-9-]{2,40}`, no re-casing; last link wins). The real codes are the ones
