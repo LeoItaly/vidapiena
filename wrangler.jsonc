@@ -87,13 +87,7 @@
   // Strength against guessing comes from the ~62-bit generated passphrase, not
   // from the window.
   "ratelimits": [
-    { "name": "LOGIN_RL", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } },
-    // "Guadagna con Vidapiena" partner applications (10/12/2026): at most 3 per IP
-    // (IPv6 folded to its /64) per minute. Turnstile is off on this site, so this
-    // plus the form's honeypot and minimum fill time is what keeps a script from
-    // flooding Francesco's Telegram. Same binding type as LOGIN_RL, same reasons:
-    // no KV writes, no daily quota. See src/pages/api/candidatura.ts.
-    { "name": "PARTNER_RL", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
+    { "name": "LOGIN_RL", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
   ],
 
   // Machine translation of the English twin at publish. Free at this volume

@@ -40,16 +40,6 @@ export function getLoginLimiter(): RateLimiterLike | null {
 }
 
 /**
- * Rate Limiting binding for the public partner-application form
- * (src/pages/api/candidatura.ts). Narrowed like the login limiter: null outside
- * the Workers runtime or if the binding failed to provision.
- */
-export function getPartnerLimiter(): RateLimiterLike | null {
-  const binding = env?.PARTNER_RL as RateLimiterLike | undefined;
-  return binding && typeof binding.limit === 'function' ? binding : null;
-}
-
-/**
  * Client IP for throttling.
  *
  * `cf-connecting-ip` is set by Cloudflare's edge and cannot be spoofed by the

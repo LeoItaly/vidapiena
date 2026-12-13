@@ -2,6 +2,16 @@
 
 > Newest first. One entry per working session.
 
+## 2026-12-13 — Partner Vidapiena cancelled: A2 reverted ↩️
+
+Francesco dropped the "Partner Vidapiena" package (13/12, via Leo): only the Meta ads stay, and they lead
+straight to WhatsApp, not to the site. `git revert` of `5175e29` (history kept): gone are the `vp_ref` cookie,
+`/api/ref`, `/api/candidatura`, `/guadagna/` + `/en/guadagna/`, the footer link, `trackingCode` on the Bókun
+frames, `(ref: …)` on WhatsApp prefills, the `PARTNER_RL` binding, the `PARTNER_TELEGRAM_*` env schema and
+the privacy changes — every file except this log is byte-identical to `18e9e9e`. Secrets
+`PARTNER_TELEGRAM_TOKEN` / `PARTNER_TELEGRAM_CHATS` deleted from the Worker (the token is the Telegram
+assistant's: only the site's copy was removed, nothing revoked). The 10/12 entry below stays as history.
+
 ## 2026-12-10 — Partner Vidapiena: partner code + "Guadagna con Vidapiena" page 🤝
 
 Francesco chose **Pacchetto 3 "Partner Vidapiena"** (10/12). Two things on this site, built only from the
